@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><%- include('../../partials/head', { admin: true, title: '高级功能 · MDM' }) %></head>
+<body>
+  <%- include('../../partials/sidebar', { current: 'mdm', username }) %>
+  <main class="admin-main">
+    <header class="admin-header">
+      <a href="/admin/mdm/device/<%= device_id %>" class="text-slate-400 hover:text-indigo-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></a>
+      <h1 class="text-lg font-semibold text-slate-800">高级功能 · <%= device.device_name || device.model || device_id %></h1>
+    </header>
+
+    <div class="admin-content grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+      <!-- 显示控制 -->
+      <div class="card p-5">
+        <h3 class="font-semibold text-slate-800 mb-3">显示控制</h3>
+        <% ['statusbar:状态栏','navigationbar:导航栏','screenshot:截屏功能','wallpaper_change:更换壁纸','lock_screen:滑动锁屏'].forEach(function(item){ const [k,l]=item.split(':'); %>
+        <div class="flex items-center justify-between py-1.5">
+          <span class="text-sm text-slate-600"><%= l %></span>
+          <div class="flex gap-1"><button onclick="sendCmd('enable_<%= k %>')" class="text-xs px-2 py-1 bg-emerald-50 text-emerald-600 rounded">开</button><button onclick="sendCmd('disable_<%= k %>')" class="text-xs px-2 py-1 bg-rose-50 text-rose-600 rounded">关</button></div>
+        </div>
+        <% }); %>
+        <div class="flex items-center justify-between py-1.5">
+          <span class="text-sm text-slate-600">屏幕旋转</span>
+          <div class="flex gap-1"><button onclick="sendCmd('set_rotation', {status:1})" class="text-xs px-2 py-1 bg-emerald-50 text-emerald-600 rounded">解锁</button><button onclick="sendCmd('set_rotation', {status:0})" class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded">锁定</button></div>
+        </div>
+      </div>
+
+      <!-- 硬件控制 -->
+      <div class="card p-5">
+        <h3 class="font-semibold text-slate-800 mb-3">硬件控制</h3>
+        <% ['camera:相机','otg:OTG','mic:耳机/麦克风','sim:SIM卡','file_share:文件分享','huawei_service:华为服务'].forEach(function(item){ const [k,l]=item.split(':'); %>
+        <div class="flex items-center justify-between py-1.5">
+          <span class="text-sm text-slate-600"><%= l %></span>
+          <div class="flex gap-1"><button onclick="sendCmd('enable_<%= k %>')" class="text-xs px-2 py-1 bg-emerald-50 text-emerald-600 rounded">开</button><button onclick="sendCmd('disable_<%= k %>')" class="text-xs px-2 py-1 bg-rose-50 text-rose-600 rounded">关</button></div>
+        </div>
+        <% }); %>
+      </div>
+
+      <!-- 电源 -->
+      <div class="card p-5">
+        <h3 class="font-semibold text-slate-800 mb-3">电源控制</h3>
+        <div class="flex items-center justify-between py-1.5"><span class="text-sm text-slate-600">短按电源</span><div class="flex gap-1"><button onclick="sendCmd('enable_power')" class="text-xs px-2 py-1 bg-emerald-50 text-emerald-600 rounded">允许</button><button onclick="sendCmd('disable_power')" class="text-xs px-2 py-1 bg-rose-50 text-rose-600 rounded">禁止</button></div></div>
+        <div class="flex items-center justify-between py-1.5"><span class="text-sm text-slate-600">长按电源</span><div class="flex gap-1"><button onclick="sendCmd('enable_long_power')" class="text-xs px-2 py-1 bg-emerald-50 text-emerald-600 rounded">允许</button><button onclick="sendCmd('disable_long_power')" class="text-xs px-2 py-1 bg-rose-50 text-rose-600 rounded">禁止</button></div></div>
+        <div class="mt-3"><label class="block text-xs text-slate-500 mb-1">锁屏时间（秒）</label><div class="flex gap-2"><input type="number" id="lockTime" value="300" class="input text-sm"><button onclick="sendCmd('set_lock_screen_time',{seconds:+document.getElementById('lockTime').value})" class="btn-primary text-xs whitespace-nowrap">设置</button></div></div>
+        <div class="mt-3"><label class="block text-xs text-slate-500 mb-1">设备名称</label><div class="flex gap-2"><input type="text" id="deviceName" placeholder="新名称" class="input text-sm"><button onclick="sendCmd('set_device_name',{name:document.getElementById('deviceName').value})" class="btn-primary text-xs whitespace-nowrap">改名</button></div></div>
+      </div>
+
+      <!-- 白名单 -->
+      <div class="card p-5">
+        <h3 class="font-semibold text-slate-800 mb-3">白名单管理</h3>
+        <% ['appWhitelist:应用白名单:set_app_whitelist:apps','urlWhitelist:网址白名单:set_url_whitelist:urls','appNetWhitelist:网络例外应用:set_app_net_whitelist:apps','wifiWhitelist:WiFi白名单:set_wifi_whitelist:ssids','allowStartApps:允许启动应用:set_allow_start_apps:apps'].forEach(function(item){ const [id,l,cmd,field]=item.split(':'); %>
+        <div class="mb-3"><label class="block text-xs text-slate-500 mb-1"><%= l %>（每行一个）</label><textarea id="<%= id %>" rows="2" class="input text-xs" placeholder="每行一条"></textarea><button onclick="sendWhitelist('<%= id %>','<%= cmd %>','<%= field %>')" class="btn-primary text-xs mt-1">设置</button></div>
+        <% }); %>
+      </div>
+
+      <!-- 批量应用 -->
+      <div class="card p-5">
+        <h3 class="font-semibold text-slate-800 mb-3">应用批量操作</h3>
+        <div class="mb-3"><label class="block text-xs text-slate-500 mb-1">批量清空数据</label><textarea id="clearApps" rows="2" class="input text-xs"></textarea><button onclick="sendWhitelist('clearApps','clear_app_data','packages')" class="btn-warn text-xs mt-1">清空数据</button></div>
+        <div class="mb-3"><label class="block text-xs text-slate-500 mb-1">批量冻结</label><textarea id="freezeApps" rows="2" class="input text-xs"></textarea><button onclick="freezeList()" class="btn-warn text-xs mt-1">批量冻结</button></div>
+        <div><label class="block text-xs text-slate-500 mb-1">静默安装 APK</label><div class="flex gap-2"><input type="text" id="apkPath" placeholder="/sdcard/app.apk" class="input text-sm"><button onclick="sendCmd('silent_install',{apk_path:document.getElementById('apkPath').value})" class="btn-success text-xs whitespace-nowrap">安装</button></div></div>
+      </div>
+
+      <!-- Shell + 广播 -->
+      <div class="card p-5">
+        <h3 class="font-semibold text-slate-800 mb-3">Root Shell</h3>
+        <div class="flex gap-2 mb-4"><input type="text" id="shellCmd" placeholder="ls /sdcard/" class="input text-sm font-mono"><button onclick="sendCmd('shell',{command:document.getElementById('shellCmd').value})" class="btn-primary text-xs whitespace-nowrap">执行</button></div>
+        <h3 class="font-semibold text-slate-800 mb-3">自定义广播</h3>
+        <input type="text" id="bcAction" placeholder="Action, 如 com.linspirer.edu.xxx" class="input text-sm mb-2">
+        <textarea id="bcExtras" rows="2" placeholder='Extras JSON, {"key":"value"}' class="input text-xs mb-2"></textarea>
+        <button onclick="sendBroadcast()" class="btn-primary text-xs">发送广播</button>
+      </div>
+
+      <!-- 其他 -->
+      <div class="card p-5">
+        <h3 class="font-semibold text-slate-800 mb-3">其他功能</h3>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="sendCmd('logout')" class="btn-warn text-xs">登出领创</button>
+          <button onclick="sendCmd('cancel_login')" class="btn-ghost text-xs">取消登录</button>
+          <button onclick="sendCmd('refresh_tactics')" class="btn-ghost text-xs">刷新策略</button>
+          <button onclick="sendCmd('force_update_apps')" class="btn-ghost text-xs">强制更新</button>
+          <button onclick="sendCmd('sync_time')" class="btn-ghost text-xs">同步时间</button>
+          <button onclick="sendCmd('clear_screensaver')" class="btn-ghost text-xs">清空壁纸</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../../partials/toast') %>
+  <script>
+    const deviceId = "<%= device_id %>";
+    async function sendCmd(type, params) {
+      showToast('命令已下发');
+      const r = await postJson('/api/mdm/commands/send', {type, target: deviceId, params: params||{}});
+      if (!r.success) showToast('失败: '+(r.error||''), 'error');
+    }
+    function parseLines(id) { return document.getElementById(id).value.split('\n').map(s=>s.trim()).filter(Boolean); }
+    function sendWhitelist(id, cmd, field) {
+      const list = parseLines(id); if (!list.length) return showToast('请填内容', 'error');
+      const params = {}; params[field] = list;
+      if (cmd === 'clear_app_data') params.packages = list;
+      sendCmd(cmd, params);
+    }
+    function freezeList() { parseLines('freezeApps').forEach(p => sendCmd('freeze_app', {package:p, freeze:true})); }
+    function sendBroadcast() {
+      const action = document.getElementById('bcAction').value.trim();
+      if (!action) return showToast('请输入 Action', 'error');
+      let extras = {};
+      const s = document.getElementById('bcExtras').value.trim();
+      if (s) try { extras = JSON.parse(s); } catch(e) { return showToast('JSON 格式错误', 'error'); }
+      sendCmd('custom_broadcast', {action, extras});
+    }
+  </script>
+</body>
+</html>

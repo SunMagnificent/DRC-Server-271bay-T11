@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><%- include('../partials/head', { admin: true, title: '游乐场题库 · DRC Manager' }) %></head>
+<body>
+  <%- include('../partials/sidebar', { current: 'playground', username }) %>
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 class="text-lg font-semibold text-slate-800">唐王争霸赛题库</h1>
+      <a class="btn-ghost" href="/admin/playground/doudizhu-qb">斗地主 QB →</a>
+      <span class="badge badge-indigo"><%= questions.length %> 道题</span>
+    </header>
+    <div class="p-8 grid grid-cols-1 xl:grid-cols-3 gap-6">
+      <section class="xl:col-span-2 card p-6">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-base font-semibold text-slate-800">批量导入 JSON</h2>
+            <p class="text-sm text-slate-500 mt-1">一次粘贴整个数组即可覆盖题库，单题 2-6 个选项。</p>
+          </div>
+          <button type="button" class="btn-ghost" onclick="loadExample()">填入示例</button>
+        </div>
+        <form id="questions-form">
+          <textarea id="questions" name="questions" class="input font-mono text-xs" rows="28" spellcheck="false"><%= questionJson %></textarea>
+          <div class="mt-4 flex items-center gap-3">
+            <button class="btn-primary" type="submit">保存题库</button>
+            <span id="result" class="text-sm text-slate-500"></span>
+          </div>
+        </form>
+      </section>
+      <aside class="card p-6 h-fit">
+        <h2 class="text-base font-semibold text-slate-800 mb-3">格式说明</h2>
+        <pre class="bg-slate-50 rounded-lg p-3 text-xs text-slate-600 overflow-auto">[
+  {
+    "id": "tw-101",
+    "prompt": "题目内容",
+    "options": [
+      { "text": "选项 A", "tangDu": 70 },
+      { "text": "选项 B", "tangDu": 95 }
+    ]
+  }
+]</pre>
+        <ul class="mt-4 text-sm text-slate-600 space-y-2">
+          <li><b>id</b> 可选，用于后台定位。</li>
+          <li><b>prompt</b> 是题干，最多 500 字。</li>
+          <li><b>tangDu</b> 为 0-100 的唐度分值。</li>
+          <li>房间数量选择 0 时自动抽取 10 题。</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+  <%- include('../partials/toast') %>
+  <script>
+    var example = [{ id: 'tw-new', prompt: '题目内容', options: [{ text: '选项 A', tangDu: 70 }, { text: '选项 B', tangDu: 95 }] }];
+    function loadExample() { document.getElementById('questions').value = JSON.stringify(example, null, 2); }
+    document.getElementById('questions-form').addEventListener('submit', async function (event) {
+      event.preventDefault();
+      var result = document.getElementById('result');
+      result.textContent = '正在保存...';
+      var response = await fetch('/admin/playground/questions/import', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ questions: document.getElementById('questions').value })
+      });
+      var data = await response.json();
+      result.textContent = data.message || '保存完成';
+      result.className = data.success ? 'text-sm text-emerald-600' : 'text-sm text-rose-600';
+      if (data.success) setTimeout(function () { location.reload(); }, 700);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "drcserver",
+  "version": "1.0.0",
+  "description": "DRC Manager Server - Device Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "test": "node --test",
+    "verify": "node --check server.js && npm test",
+    "profile:refresh": "node tools/smoke-profile.js",
+    "build:css": "tailwindcss -c tailwind.config.js -i assets-input.css -o public/static/tailwind.css --minify"
+  },
+  "keywords": [
+    "device",
+    "management",
+    "android"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "mysql2": "^3.6.0",
+    "session-file-store": "^1.5.0",
+    "ws": "^8.21.1"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

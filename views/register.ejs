@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <%- include('partials/head', { title: '创建账户 · DRC Manager' }) %>
+  <link rel="stylesheet" href="/static/landing.css">
+</head>
+<body class="public-page register-page">
+  <div class="register-backdrop" aria-hidden="true">
+    <span class="backdrop-orb backdrop-orb-one"></span>
+    <span class="backdrop-orb backdrop-orb-two"></span>
+    <span class="backdrop-grid"></span>
+  </div>
+
+  <main class="register-shell">
+    <section class="register-intro">
+      <a href="/" class="brand-lockup register-brand" aria-label="返回 DRC Manager 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 19 6v5.6c0 4.7-2.9 7.5-7 9.4-4.1-1.9-7-4.7-7-9.4V6l7-3Z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="m9.2 12 1.8 1.8 3.9-4"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">DRC Manager</span>
+          <span class="brand-caption">设备授权平台</span>
+        </span>
+      </a>
+
+      <div class="register-intro-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> ACCOUNT ACTIVATION</div>
+        <h1>从一个账户开始，<br><em>建立清晰的边界。</em></h1>
+        <p>使用提供给你的激活密钥创建账户。完成后，你可以在 DRC Manager 中查看授权状态与设备信息。</p>
+      </div>
+
+      <div class="register-assurance">
+        <div class="assurance-row"><span class="assurance-icon">01</span><span><b>专属激活密钥</b><small>每个账户对应明确的授权期限</small></span></div>
+        <div class="assurance-row"><span class="assurance-icon">02</span><span><b>状态清楚可见</b><small>账户、密钥与设备状态一目了然</small></span></div>
+        <div class="assurance-row"><span class="assurance-icon">03</span><span><b>授权范围明确</b><small>只在已授权设备上使用服务</small></span></div>
+      </div>
+
+      <a href="/" class="register-home-link">← 返回首页</a>
+    </section>
+
+    <section class="register-card-wrap">
+      <div class="register-card">
+        <div class="register-card-head">
+          <div>
+            <div class="card-overline">NEW ACCOUNT</div>
+            <h2>创建账户</h2>
+            <p>输入信息，完成你的授权账户。</p>
+          </div>
+          <span class="secure-mark" aria-label="安全表单">✓</span>
+        </div>
+
+        <form id="reg-form" class="register-form">
+          <div class="form-field">
+            <label for="reg-username">用户名</label>
+            <input id="reg-username" type="text" name="username" required minlength="3" maxlength="20" placeholder="3–20 位字符" autocomplete="username">
+          </div>
+          <div class="form-field">
+            <label for="reg-password">密码</label>
+            <input id="reg-password" type="password" name="password" required minlength="6" placeholder="至少 6 位" autocomplete="new-password">
+          </div>
+          <div class="form-field">
+            <label for="reg-confirm-password">确认密码</label>
+            <input id="reg-confirm-password" type="password" name="confirmPassword" required minlength="6" placeholder="再次输入密码" autocomplete="new-password">
+          </div>
+          <div class="form-field">
+            <label for="reg-key">激活密钥</label>
+            <input id="reg-key" type="text" name="activationKey" required class="key-input" placeholder="输入激活密钥" autocomplete="off">
+          </div>
+
+          <button type="submit" id="submit-btn" class="register-submit"><span id="btn-text">立即注册</span><span aria-hidden="true">→</span></button>
+        </form>
+
+        <div class="renew-panel">
+          <details class="renew-details">
+            <summary><span>已有账户，密钥过期了？</span><span class="summary-arrow">↓</span></summary>
+            <form id="renew-form" class="renew-form">
+              <input type="text" name="username" required placeholder="用户名" autocomplete="username">
+              <input type="text" name="activationKey" required class="key-input" placeholder="新密钥" autocomplete="off">
+              <button type="submit" class="renew-submit">续期账户</button>
+            </form>
+          </details>
+        </div>
+      </div>
+      <div class="form-footnote"><span class="footnote-dot"></span> 你的信息仅用于账户激活与授权校验</div>
+    </section>
+  </main>
+
+  <%- include('partials/toast') %>
+  <script>
+    document.getElementById('reg-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const data = Object.fromEntries(fd);
+      if (data.password !== data.confirmPassword) return showToast('两次密码不一致', 'error');
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      const r = await postJson('/api/register', data);
+      btn.disabled = false;
+      if (r.success) {
+        showToast('注册成功！即将跳转到首页', 'success');
+        setTimeout(() => location.href = '/', 1500);
+      } else {
+        showToast(r.message || '注册失败', 'error');
+      }
+    });
+    document.getElementById('renew-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const r = await postJson('/api/renew-key', Object.fromEntries(fd));
+      showToast(r.message, r.success ? 'success' : 'error');
+      if (r.success) e.target.reset();
+    });
+  </script>
+</body>
+</html>

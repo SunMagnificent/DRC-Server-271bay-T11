@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>游乐场 · DRC Manager</title>
+  <link rel="stylesheet" href="playground.css?v=spear1">
+</head>
+<body>
+  <div class="page-shell">
+    <main id="app" class="content" aria-live="polite">
+      <section id="auth-view" class="state-panel hidden">
+        <div class="state-icon">!</div>
+        <h1>请从 DRC Manager 进入</h1>
+        <p>游乐场需要已登录的 DRC 账号，返回应用后重新打开游乐场即可。</p>
+      </section>
+
+      <section id="lobby-view" class="view hidden">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">DRC PLAYGROUND</p>
+            <h1>选择一场对局</h1>
+            <p class="subcopy">唐王答题、飞矛对战，或邀两位好友来一桌斗地主。</p>
+          </div>
+          <button type="button" class="button button-light" id="refresh-lobby">刷新</button>
+        </div>
+        <div class="lobby-main">
+          <div class="game-launch-stack">
+          <div class="game-launch-panel">
+            <div class="game-launch-art"><span>唐</span></div>
+            <div class="game-launch-copy">
+              <p class="eyebrow">GAME 01</p>
+              <h2>唐王争霸赛</h2>
+              <p>随机题目、限时选择，和一位好友决出今日唐王。</p>
+              <button class="button button-primary" type="button" id="games-card">进入游戏</button>
+            </div>
+          </div>
+          <div class="game-launch-panel spear-launch">
+            <div class="game-launch-art"><span>矛</span></div><div class="game-launch-copy">
+              <p class="eyebrow">GAME 02</p><h2>飞矛竞技场</h2><p>三张地图，回合制投矛。支持同屏双人和好友联机。</p>
+              <button class="button button-primary" type="button" id="spear-card">进入游戏</button>
+            </div>
+          </div>
+          <div class="game-launch-panel spear-launch">
+            <div class="game-launch-art" aria-hidden="true"><span>♠</span></div><div class="game-launch-copy">
+              <p class="eyebrow">GAME 03</p><h2>斗地主</h2><p>三人好友桌，三种联机方式，赢取 QB。</p>
+              <a class="button button-primary" href="doudizhu/">进入游戏</a>
+            </div>
+          </div>
+          <div class="game-launch-panel spear-launch">
+            <div class="game-launch-art" aria-hidden="true"><span>⑧</span></div><div class="game-launch-copy">
+              <p class="eyebrow">GAME 04</p><h2>台球</h2><p>休闲双人 8 球，支持本地同屏和三种好友联机方式。</p>
+              <a class="button button-primary" href="billiards/">进入游戏</a>
+            </div>
+          </div></div>
+          <aside class="leaderboard-panel" id="ranking-card">
+            <div class="panel-heading"><div><p class="eyebrow">RANKING</p><h2>唐王争霸赛排行榜</h2></div><span class="online-pill" id="online-note">在线加载中</span></div>
+            <p class="ranking-note" id="ranking-note">所有注册用户都会显示在这里</p>
+            <div id="recent-list" class="leaderboard-list"><div class="empty-list">正在读取排行榜...</div></div>
+            <div id="declaration-panel" class="declaration-panel hidden">
+              <strong>胜者宣言配置</strong>
+              <textarea id="declaration-input" maxlength="160" placeholder="写一句想对大家说的话"></textarea>
+              <button class="button button-secondary" type="button" id="save-declaration">保存宣言</button>
+            </div>
+          </aside>
+        </div>
+        <p class="lobby-footnote">唐王争霸赛成绩计入排行榜；飞矛竞技场暂不计入排名。</p>
+      </section>
+
+      <section id="spear-view" class="view hidden">
+        <div class="game-header"><button type="button" class="button button-light" id="spear-back">返回大厅</button><div><p class="eyebrow">GAME 02</p><h1>飞矛竞技场</h1></div></div>
+        <div class="setup-panel spear-local"><div class="panel-heading"><h2>本地双人</h2><span class="muted">同一设备轮流投掷</span></div><a class="button button-primary" href="spear-duel/index.html?from=lobby">开始本地对战</a></div>
+        <div class="game-layout">
+          <div class="setup-panel"><div class="panel-heading"><h2>创建联机房间</h2><span class="muted">房主设置</span></div><button id="spear-create" type="button" class="button button-primary full-button">创建房间</button><p class="form-hint">进房后可分享房间码、邀请好友、选择地图和联机方式。</p></div>
+          <form id="spear-join-form" class="setup-panel join-panel"><div class="panel-heading"><h2>加入联机房间</h2><span class="muted">已有房间码</span></div><label class="field-label" for="spear-code">房间码</label><input id="spear-code" class="text-input room-input" maxlength="16" placeholder="例如 A1B2C3D4" autocomplete="off" required><button id="spear-join" class="button button-secondary full-button">加入对局</button><p class="form-hint">房间最多两人，保留 2 小时。</p></form>
+        </div>
+      </section>
+      <section id="game-view" class="view hidden">
+        <div class="game-header">
+          <button type="button" class="button button-light" id="back-lobby">返回大厅</button>
+          <div><p class="eyebrow">GAME 01</p><h1>唐王争霸赛</h1></div>
+          <span class="connection-badge" id="connection-badge">未连接</span>
+        </div>
+
+        <div id="game-setup" class="game-layout">
+          <div class="setup-panel">
+            <div class="panel-heading"><h2>创建房间</h2><span class="muted">房主设置</span></div>
+            <label class="field-label" for="question-count">题目数量 <span>0-50，0 为自动 10 题</span></label>
+            <input id="question-count" class="text-input" type="number" min="0" max="50" value="10">
+            <div class="field-label">每题速度 <span>答题时间</span></div>
+            <div class="choice-row" id="speed-choices">
+              <button type="button" class="choice-button" data-speed="3">3s</button>
+              <button type="button" class="choice-button selected" data-speed="5">5s</button>
+              <button type="button" class="choice-button" data-speed="8">8s</button>
+            </div>
+            <button type="button" id="create-room" class="button button-primary full-button">创建房间</button>
+            <p class="form-hint" id="create-hint">创建后会随机抽题，并生成 8 位房间码。</p>
+          </div>
+          <div class="setup-panel join-panel">
+            <div class="panel-heading"><h2>加入房间</h2><span class="muted">已有房间码</span></div>
+            <label class="field-label" for="room-code">房间码</label>
+            <input id="room-code" class="text-input room-input" type="text" maxlength="16" placeholder="例如 A1B2C3D4" autocomplete="off">
+            <button type="button" id="join-room" class="button button-secondary full-button">加入对局</button>
+            <p class="form-hint">房间只保留 2 小时，最多两名玩家。</p>
+          </div>
+        </div>
+
+        <div id="room-panel" class="room-panel hidden">
+          <div class="room-code-box"><span>房间码</span><strong id="room-code-display">--------</strong><button type="button" class="copy-button" id="copy-room">复制</button></div>
+          <div class="room-status" id="room-status">等待好友加入...</div>
+          <div id="invite-panel" class="invite-panel hidden">
+            <div class="panel-heading"><h2>邀请好友</h2><span class="muted">一键发送</span></div>
+            <div class="invite-row"><select id="friend-select" class="text-input"><option value="">选择好友</option></select><input id="invite-message" class="text-input" type="text" maxlength="100" placeholder="说句话（可选）"><button type="button" id="send-invite" class="button button-secondary">发送</button></div>
+            <p class="form-hint" id="invite-hint">好友同意后，用此房间码进入游戏。</p>
+          </div>
+        </div>
+
+        <div id="question-panel" class="question-panel hidden">
+          <div class="match-strip"><span>第 <b id="question-number">1</b> / <b id="question-total">10</b> 题</span><span class="timer" id="question-timer">5.0s</span><span>对手已答 <b id="opponent-answered">0</b>，未答 <b id="opponent-unanswered">10</b></span></div>
+          <div class="question-card"><div class="question-kicker">选择答案</div><h2 id="question-text">题目加载中...</h2><div id="options" class="options-list"></div></div>
+          <div class="score-strip"><span>答题进度 <b id="my-answered">0</b> / <b id="my-total">10</b></span></div>
+        </div>
+
+        <div id="result-panel" class="result-panel hidden">
+          <div class="result-heading"><p class="eyebrow">MATCH COMPLETE</p><h2>本局结果</h2><p id="result-message">结果正在同步...</p></div>
+          <div class="result-compare"><div class="result-player mine"><span class="result-label">我</span><strong id="result-my-name">我</strong><b id="result-my-score">0</b><small>唐度</small><span id="result-my-answered">0 题</span></div><div class="versus">VS</div><div class="result-player opponent"><span class="result-label">对手</span><strong id="result-opponent-name">等待同步</strong><b id="result-opponent-score">--</b><small>唐度</small><span id="result-opponent-answered">--</span></div></div>
+          <button type="button" id="result-back" class="button button-primary">回到大厅</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="playground.js?v=admin-entry-1"></script>
+</body>
+</html>

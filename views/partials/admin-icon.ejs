@@ -1,0 +1,16 @@
+<%
+  const paths = {
+    device: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/>',
+    key: '<path d="m15.5 7.5.01 0M14.5 12.5 7 20H4v-3l7.5-7.5"/><circle cx="16" cy="8" r="5"/>',
+    log: '<rect x="8" y="4" width="8" height="4" rx="1"/><path d="M16 6h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2m0 7h8m-8 4h5"/>',
+    megaphone: '<path d="m3 11 18-5v12l-18-5v-2Zm4 3 2 6h3l-2-5M21 6V4m0 16v-2"/>',
+    right: '<path d="m9 18 6-6-6-6"/>',
+    send: '<path d="m22 2-7 20-4-9-9-4Zm0 0L11 13"/>',
+    left: '<path d="m15 18-6-6 6-6"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    logout: '<path d="M10 17l5-5-5-5m5 5H3m9-8V3H6m6 16v2H6m14-3V6"/>',
+    brand: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="m9 12 2 2 4-4"/>'
+  };
+%>
+<svg aria-hidden="true" width="<%= typeof size === 'undefined' ? 16 : size %>" height="<%= typeof size === 'undefined' ? 16 : size %>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%- paths[name] %></svg>

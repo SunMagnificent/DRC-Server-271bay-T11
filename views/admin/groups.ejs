@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><%- include('../partials/head', { admin: true, title: '群管理 · DRC Manager' }) %></head>
+<body>
+  <%- include('../partials/sidebar', { current: 'groups', username }) %>
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 class="text-lg font-semibold text-slate-800">群管理</h1>
+      <button onclick="openCreateModal()" class="btn-primary">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        新建群
+      </button>
+    </header>
+
+    <div class="admin-content">
+      <div class="card overflow-hidden">
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+          <h2 class="text-base font-semibold text-slate-800">群列表</h2>
+          <div class="text-sm text-slate-500">共 <span id="group-count">0</span> 个群</div>
+        </div>
+        <div id="groups-list">
+          <div class="text-center py-12 text-slate-400 text-sm">加载中…</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 新建群 Modal -->
+  <div id="create-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 hidden items-center justify-center p-4" onclick="if(event.target===this)closeCreateModal()">
+    <div class="card w-full max-w-sm p-6">
+      <h3 class="text-lg font-semibold text-slate-800 mb-4">新建群</h3>
+      <form id="create-form" class="space-y-3">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">群名</label>
+          <input type="text" name="name" maxlength="50" required placeholder="输入群名" class="input">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">群介绍</label>
+          <textarea name="description" maxlength="500" rows="3" placeholder="输入群介绍（可选）" class="input"></textarea>
+        </div>
+        <div class="flex gap-2 justify-end pt-2">
+          <button type="button" onclick="closeCreateModal()" class="btn-ghost">取消</button>
+          <button type="submit" class="btn-primary">创建</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <%- include('../partials/toast') %>
+  <script>
+    const PALETTE = ['#EF4444','#F97316','#F59E0B','#10B981','#06B6D4','#3B82F6','#6366F1','#8B5CF6','#EC4899','#64748B'];
+    let token = '';
+    let memberCache = {};
+
+    function escapeHtml(text) {
+      const d = document.createElement('div');
+      d.textContent = text == null ? '' : String(text);
+      return d.innerHTML;
+    }
+
+    async function api(method, url, body) {
+      try {
+        const r = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+          body: body ? JSON.stringify(body) : undefined
+        });
+        if (r.status === 401) { window.location.href = '/admin/login'; return { success: false, message: '未登录或登录已过期' }; }
+        return r.json();
+      } catch (err) {
+        showToast('网络错误，请稍后重试', 'error');
+        return { success: false, message: '网络错误' };
+      }
+    }
+
+    async function loadGroups() {
+      const r = await api('GET', '/api/groups/all');
+      if (!r.success) { showToast(r.message || '加载失败', 'error'); return; }
+      const groups = r.data || [];
+      document.getElementById('group-count').textContent = groups.length;
+      const box = document.getElementById('groups-list');
+      if (groups.length === 0) {
+        box.innerHTML = '<div class="text-center py-12 text-slate-400 text-sm">暂无群</div>';
+        return;
+      }
+      box.innerHTML = groups.map(function(g) {
+        return '<div class="border-b border-slate-50 last:border-0">' +
+          '<div class="flex items-center gap-3 px-5 py-4 hover:bg-slate-50/50">' +
+            '<div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold flex-shrink-0" style="background:' + escapeHtml(g.avatar_color || '#34C759') + '">' + escapeHtml((g.name || '?').charAt(0).toUpperCase()) + '</div>' +
+            '<div class="flex-1 min-w-0">' +
+              '<div class="flex items-center gap-2"><span class="text-sm font-semibold text-slate-800">' + escapeHtml(g.name) + '</span>' +
+                (g.is_default ? '<span class="badge badge-indigo">默认群</span>' : '') +
+                (g.owner_username === 'system' ? '<span class="badge badge-slate">官方</span>' : '') +
+              '</div>' +
+              '<div class="text-xs text-slate-400 mt-0.5 truncate">' + escapeHtml(g.description || '暂无介绍') + '</div>' +
+            '</div>' +
+            '<div class="text-center flex-shrink-0 hidden sm:block">' +
+              '<div class="text-sm font-semibold text-slate-700">' + g.member_count + '</div><div class="text-xs text-slate-400">成员</div>' +
+            '</div>' +
+            '<div class="text-center flex-shrink-0 hidden sm:block">' +
+              '<div class="text-sm font-semibold text-slate-700">' + g.msg_count + '</div><div class="text-xs text-slate-400">消息</div>' +
+            '</div>' +
+            '<div class="text-xs text-slate-500 flex-shrink-0 hidden lg:block">群主：<span class="font-medium">' + escapeHtml(g.owner_username || '-') + '</span></div>' +
+            '<button onclick="toggleMembers(' + g.id + ')" class="btn-ghost flex-shrink-0 !py-1.5 !px-3 text-xs">成员</button>' +
+          '</div>' +
+          '<div id="members-' + g.id + '" class="hidden bg-slate-50/60 px-5 py-4 border-t border-slate-100"></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    async function toggleMembers(gid) {
+      const area = document.getElementById('members-' + gid);
+      if (area.classList.contains('hidden')) {
+        area.classList.remove('hidden');
+        if (!memberCache[gid]) await loadMembers(gid);
+      } else {
+        area.classList.add('hidden');
+      }
+    }
+
+    async function loadMembers(gid) {
+      const area = document.getElementById('members-' + gid);
+      area.innerHTML = '<div class="text-center py-6 text-slate-400 text-sm">加载中…</div>';
+      const r = await api('GET', '/api/groups/' + gid + '/members');
+      if (!r.success) { area.innerHTML = '<div class="text-center py-6 text-slate-400 text-sm">' + escapeHtml(r.message || '加载失败') + '</div>'; return; }
+      memberCache[gid] = r.data || [];
+      renderMembers(gid);
+    }
+
+    function renderMembers(gid) {
+      const area = document.getElementById('members-' + gid);
+      const members = memberCache[gid] || [];
+      const rows = members.map(function(m) {
+        const isOwner = m.role === 'owner';
+        const roleOptions = ['member','admin'].map(function(opt) {
+          return '<option value="' + opt + '"' + (m.role === opt ? ' selected' : '') + '>' + (opt === 'owner' ? '群主' : opt === 'admin' ? '管理员' : '成员') + '</option>';
+        }).join('');
+        const swatches = PALETTE.map(function(c) {
+          return '<button type="button" data-action="pickColor" data-gid="' + gid + '" data-username="' + escapeHtml(m.username) + '" data-color="' + c + '" class="swatch' + (m.label_color === c ? ' swatch-active' : '') + '" style="background:' + c + '"></button>';
+        }).join('');
+        return '<div class="flex flex-wrap items-center gap-3 py-3 border-b border-slate-100 last:border-0">' +
+          '<div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0" style="background:' + escapeHtml(m.label_color || '#64748B') + '">' + escapeHtml((m.username || '?').charAt(0).toUpperCase()) + '</div>' +
+          '<div class="min-w-0 flex-shrink-0">' +
+            '<div class="text-sm font-medium text-slate-700 truncate">' + escapeHtml(m.username) + '</div>' +
+            '<div class="text-xs text-slate-400">' + (isOwner ? '群主' : m.role === 'admin' ? '管理员' : '成员') + ' · 加入于 ' + escapeHtml(m.joined_at ? String(m.joined_at).substring(0, 10) : '-') + '</div>' +
+          '</div>' +
+          (isOwner
+            ? '<span class="badge badge-amber flex-shrink-0">群主</span>'
+            : '<div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">' +
+                '<select class="input !w-28 !py-1.5 text-xs">' + roleOptions + '</select>' +
+                '<input type="text" class="input !w-32 !py-1.5 text-xs" maxlength="20" placeholder="标签文字" value="' + escapeHtml(m.label_text || '') + '">' +
+                '<div class="flex items-center gap-1">' + swatches + '</div>' +
+                '<button type="button" data-action="saveMember" data-gid="' + gid + '" data-username="' + escapeHtml(m.username) + '" data-label-color="' + escapeHtml(m.label_color || '') + '" class="btn-primary !py-1.5 !px-3 text-xs flex-shrink-0">保存</button>' +
+                '<button type="button" data-action="clearLabel" data-gid="' + gid + '" data-username="' + escapeHtml(m.username) + '" class="btn-ghost !py-1.5 !px-3 text-xs flex-shrink-0">清除标签</button>' +
+                '<button type="button" data-action="kickMember" data-gid="' + gid + '" data-username="' + escapeHtml(m.username) + '" class="btn-danger !py-1.5 !px-3 text-xs flex-shrink-0">踢出</button>' +
+              '</div>') +
+        '</div>';
+      }).join('');
+      area.innerHTML =
+        '<div class="flex flex-wrap items-center gap-2 pb-3">' +
+          '<input type="text" id="invite-input-' + gid + '" class="input !w-72 !py-2 text-sm" placeholder="输入用户名，多个用逗号分隔" onkeydown="if(event.key===\'Enter\')inviteMembers(' + gid + ')">' +
+          '<button onclick="inviteMembers(' + gid + ')" class="btn-primary !py-2 !px-4 text-sm flex-shrink-0">邀请成员</button>' +
+        '</div>' +
+        '<div class="text-xs text-slate-400 mb-1">成员列表（' + members.length + '）</div>' +
+        rows +
+        '<style>.swatch { width: 20px; height: 20px; border-radius: 6px; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; } .swatch-active { border-color: #fff; box-shadow: 0 0 0 2px #6366f1; }</style>';
+    }
+
+    function pickColor(el, gid, username) {
+      el.parentElement.querySelectorAll('.swatch').forEach(function(s) { s.classList.remove('swatch-active'); });
+      el.classList.add('swatch-active');
+    }
+
+    async function saveMember(gid, username, btn) {
+      const row = btn.closest('.flex');
+      const role = row.querySelector('select').value;
+      const label_text = row.querySelector('input[placeholder="标签文字"]').value.trim();
+      const picked = row.querySelector('.swatch-active');
+      const label_color = picked ? picked.dataset.color : (btn.dataset.labelColor || '');
+      btn.disabled = true;
+      const r = await api('PATCH', '/api/groups/' + gid + '/members/' + encodeURIComponent(username), { role, label_text, label_color });
+      btn.disabled = false;
+      showToast(r.message, r.success ? 'success' : 'error');
+      if (r.success) loadMembers(gid);
+    }
+
+    async function clearLabel(gid, username) {
+      const r = await api('PATCH', '/api/groups/' + gid + '/members/' + encodeURIComponent(username), { label_text: '', label_color: '' });
+      showToast(r.message, r.success ? '已清除标签' : (r.message || '清除失败'), r.success ? 'success' : 'error');
+      if (r.success) loadMembers(gid);
+    }
+
+    async function kickMember(gid, username) {
+      if (!confirm('确定要将 ' + username + ' 踢出该群？')) return;
+      const r = await api('DELETE', '/api/groups/' + gid + '/members/' + encodeURIComponent(username));
+      showToast(r.message, r.success ? 'success' : 'error');
+      if (r.success) loadMembers(gid);
+    }
+
+    async function inviteMembers(gid) {
+      const input = document.getElementById('invite-input-' + gid);
+      const names = input.value.split(/[,，\s]+/).map(function(s) { return s.trim(); }).filter(function(s) { return s; });
+      if (names.length === 0) { showToast('请输入用户名', 'warn'); return; }
+      const r = await api('POST', '/api/groups/' + gid + '/members', { usernames: names });
+      showToast(r.message, r.success ? '已邀请 ' + names.length + ' 位成员' : (r.message || '邀请失败'), r.success ? 'success' : 'error');
+      if (r.success) {
+        input.value = '';
+        loadMembers(gid);
+      }
+    }
+
+    // ── 新建群 Modal ──
+    function openCreateModal() {
+      const m = document.getElementById('create-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeCreateModal() {
+      const m = document.getElementById('create-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    document.getElementById('create-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      const r = await api('POST', '/api/groups', data);
+      btn.disabled = false;
+      showToast(r.message || '创建成功', r.success ? 'success' : 'error');
+      if (r.success) { closeCreateModal(); setTimeout(loadGroups, 500); }
+    });
+
+    // 成员行按钮事件委托（避免把用户名插进内联 JS，防止存储型 XSS）
+    document.addEventListener('click', function (e) {
+      const el = e.target.closest('[data-action]');
+      if (!el) return;
+      const action = el.getAttribute('data-action');
+      const username = el.getAttribute('data-username');
+      const gid = parseInt(el.getAttribute('data-gid'), 10);
+      if (action === 'pickColor') {
+        pickColor(el, gid, username);
+      } else if (action === 'saveMember') {
+        saveMember(gid, username, el);
+      } else if (action === 'clearLabel') {
+        clearLabel(gid, username);
+      } else if (action === 'kickMember') {
+        kickMember(gid, username);
+      }
+    });
+
+    async function connectWS() {
+      try {
+        const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const ws = new WebSocket(proto + '//' + location.host + '/ws/admin?token=' + encodeURIComponent(token));
+        ws.onmessage = function(e) {
+          try {
+            const msg = JSON.parse(e.data);
+            if (msg.type === 'label_update') {
+              const gid = parseInt(msg.group_id, 10);
+              if (!gid) return;
+              const area = document.getElementById('members-' + gid);
+              if (area && !area.classList.contains('hidden')) loadMembers(gid);
+            }
+          } catch (_) {}
+        };
+        ws.onclose = function() { setTimeout(connectWS, 3000); };
+      } catch (_) {}
+    }
+
+    fetch('/api/admin/ws-token').then(function(r) {
+      return r.json();
+    }).then(function(j) {
+      if (!j || !j.token) throw new Error('no token');
+      token = j.token;
+      loadGroups();
+      connectWS();
+    }).catch(function() {
+      window.location.href = '/admin/login';
+    });
+  </script>
+</body>
+</html>

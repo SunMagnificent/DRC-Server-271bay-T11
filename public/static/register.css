@@ -1,0 +1,299 @@
+/* ==========================================================================
+   DRC · 注册页样式（纯 CSS，无 CDN）
+   ========================================================================== */
+
+.rg {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 80% 0%, #242a4d 0%, rgba(16, 18, 35, 0) 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(169, 155, 255, .12) 0%, rgba(16, 18, 35, 0) 50%),
+    #101223;
+}
+
+/* ── 顶部条 ─────────────────────────────────────────────── */
+.rg-topbar { padding: 22px 0; }
+.rg-topbar-inner {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+.rg-back { color: var(--ink-2); font-size: 13px; }
+.rg-back:hover { color: var(--accent); }
+.rg-back span { margin-right: 5px; }
+
+/* ── 布局 ───────────────────────────────────────────────── */
+.rg-main { padding: 20px 28px 64px; }
+.rg-layout {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: start;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.rg-intro { width: 46%; max-width: 480px; padding-top: 34px; }
+.rg-intro h1 {
+  margin: 20px 0 0 !important;
+  font-size: 46px;
+  line-height: 1.16;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+.rg-intro-lede { margin-top: 20px; color: var(--ink-2); font-size: 15px; line-height: 1.85; }
+
+.rg-points { margin-top: 36px; }
+.rg-points li {
+  position: relative;
+  padding: 15px 0 15px 46px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.rg-points li:last-child { border-bottom: 1px solid var(--line); }
+.rg-points b {
+  position: absolute;
+  top: 17px;
+  left: 0;
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+
+/* ── 表单卡片 ───────────────────────────────────────────── */
+.rg-card-wrap { width: 48%; max-width: 440px; }
+.rg-card {
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 22px;
+  background: -webkit-linear-gradient(top left, #1e2340 0%, #171a2e 100%);
+  background: linear-gradient(135deg, #1e2340 0%, #171a2e 100%);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .42);
+}
+.rg-card-head { margin-bottom: 24px; }
+.rg-card-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+.rg-card-head p { margin-top: 6px; color: var(--muted); font-size: 13px; }
+
+.rg-form { display: block; }
+.rg-field { margin-bottom: 16px; }
+.rg-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.rg-field input {
+  display: block;
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px; /* ≥16px 会避免 iOS 自动缩放，但 46px 高度 + 兼容性优先取 15px */
+  line-height: 46px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 12px;
+  background: rgba(9, 11, 24, .55);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.rg-field input::-webkit-input-placeholder { color: #6d7089; }
+.rg-field input::placeholder { color: #6d7089; }
+.rg-field input:focus {
+  border-color: rgba(201, 242, 110, .75);
+  background: rgba(9, 11, 24, .8);
+  box-shadow: 0 0 0 3px rgba(201, 242, 110, .12);
+}
+.rg-field.has-error input { border-color: #ff7b72; }
+.rg-field.is-ok input { border-color: rgba(110, 231, 183, .55); }
+
+.rg-hint {
+  display: none;
+  margin-top: 6px;
+  color: #ff9d95;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.rg-field.has-error .rg-hint { display: block; }
+
+.rg-key { font-family: Menlo, Consolas, "Courier New", monospace !important; letter-spacing: .08em; }
+
+/* 密码可见切换 */
+.rg-input-wrap { position: relative; }
+.rg-input-wrap input { padding-right: 62px; }
+.rg-eye {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56px;
+  height: 46px;
+  padding: 0;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline: none;
+}
+.rg-eye:hover, .rg-eye.is-on { color: var(--accent); }
+
+/* 提交按钮：只依赖原生 click，即使 JS 出错也会走表单默认提交 */
+.rg-submit {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  margin-top: 6px;
+  padding: 0 18px;
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  cursor: pointer;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-transition: background .18s ease, opacity .18s ease;
+  transition: background .18s ease, opacity .18s ease;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, .1);
+}
+.rg-submit:hover { background: #d8ff8a; }
+.rg-submit:active { background: #bce85c; }
+.rg-submit[disabled] { opacity: .62; cursor: default; }
+.rg-submit-ghost {
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, .05);
+}
+.rg-submit-ghost:hover { background: rgba(255, 255, 255, .09); }
+
+/* 加载圈 */
+.rg-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  margin-left: 9px;
+  border: 2px solid rgba(26, 34, 5, .28);
+  border-top-color: #1a2205;
+  border-radius: 50%;
+  -webkit-animation: rg-spin .7s linear infinite;
+  animation: rg-spin .7s linear infinite;
+}
+.rg-submit-ghost .rg-spinner { border-color: rgba(255, 255, 255, .25); border-top-color: #fff; }
+.is-loading .rg-spinner { display: inline-block; }
+
+@-webkit-keyframes rg-spin { to { -webkit-transform: rotate(360deg); } }
+@keyframes rg-spin { to { transform: rotate(360deg); } }
+
+/* 结果提示 */
+.rg-alert {
+  display: none;
+  margin-top: 16px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+.rg-alert.is-show { display: block; }
+.rg-alert.is-error { color: #ffb0a8; border-color: rgba(255, 123, 114, .4); background: rgba(255, 123, 114, .10); }
+.rg-alert.is-success { color: #9df5cc; border-color: rgba(110, 231, 183, .4); background: rgba(110, 231, 183, .10); }
+
+/* ── 续期 ───────────────────────────────────────────────── */
+.rg-renew { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.rg-renew-toggle {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline: none;
+}
+.rg-renew-toggle:hover { color: var(--ink); }
+.rg-renew-toggle i {
+  width: 8px;
+  height: 8px;
+  margin-left: 12px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  -webkit-transform: rotate(45deg);
+  transform: rotate(45deg);
+  -webkit-transition: -webkit-transform .22s ease;
+  transition: transform .22s ease;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+.rg-renew-toggle[aria-expanded="true"] i { -webkit-transform: rotate(-135deg); transform: rotate(-135deg); }
+.rg-renew-form { margin-top: 18px; }
+.rg-renew-tip { margin-top: 12px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+
+.rg-footnote { margin-top: 16px; color: var(--muted); font-size: 11px; text-align: center; }
+
+/* ── 响应式 ─────────────────────────────────────────────── */
+@media screen and (max-width: 900px) {
+  .rg-layout {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: stretch;
+    -webkit-align-items: stretch;
+    align-items: stretch;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+  .rg-intro { width: 100%; max-width: 100%; padding-top: 0; }
+  .rg-intro h1 { font-size: 34px; }
+  .rg-points { margin-top: 26px; }
+  .rg-card-wrap { width: 100%; max-width: 100%; margin-top: 30px; }
+}
+
+@media screen and (max-width: 760px) {
+  .rg-main { padding: 12px 18px 48px; }
+  .rg-topbar { padding: 16px 0; }
+  .rg-topbar-inner { padding: 0 18px; }
+  .rg-intro h1 { font-size: 30px; }
+  .rg-intro-lede { font-size: 14px; }
+  .rg-card { padding: 22px 18px; border-radius: 18px; }
+  .rg-field input { height: 48px; line-height: 48px; font-size: 16px; }
+  .rg-eye { height: 48px; }
+  .rg-submit { height: 50px; }
+}

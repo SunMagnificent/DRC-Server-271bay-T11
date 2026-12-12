@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><%- include('../../partials/head', { admin: true, title: '用户本地日志 · MDM' }) %></head>
+<body>
+  <%- include('../../partials/sidebar', { current: 'mdm_local_logs', username }) %>
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 class="text-lg font-semibold text-slate-800">用户本地日志</h1>
+      <button onclick="location.reload()" class="btn-primary">刷新</button>
+    </header>
+
+    <div class="admin-content space-y-5">
+      <div class="card p-4 flex flex-wrap items-end gap-3">
+        <div class="w-full max-w-xs min-w-0">
+          <label for="deviceFilter" class="block text-xs text-slate-500 mb-1">用户 / 设备</label>
+          <select id="deviceFilter" class="input">
+            <option value="">全部用户</option>
+            <% devices.forEach(d => { %>
+            <option value="<%= d.device_id %>" <%= deviceFilter === d.device_id ? 'selected' : '' %>><%= d.nick_name || d.device_name || d.device_id %><%= d.device_id !== 'all' ? ' (' + d.device_id + ')' : '' %></option>
+            <% }); %>
+          </select>
+        </div>
+        <button onclick="applyFilter()" class="btn-primary text-xs">筛选</button>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+          <h2 class="text-base font-semibold text-slate-800">本地日志文件</h2>
+          <span class="badge badge-slate"><%= files.length %> 个文件</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead><tr class="border-b border-slate-100 text-slate-500 text-xs uppercase tracking-wider">
+              <th class="px-5 py-3 text-left font-medium">用户 / 设备</th>
+              <th class="px-5 py-3 text-left font-medium">文件名</th>
+              <th class="px-5 py-3 text-left font-medium">大小</th>
+              <th class="px-5 py-3 text-left font-medium">文件时间</th>
+              <th class="px-5 py-3 text-left font-medium">上报时间</th>
+              <th class="px-5 py-3 text-left font-medium">操作</th>
+            </tr></thead>
+            <tbody>
+              <% if (files.length === 0) { %>
+              <tr><td colspan="6" class="text-center py-12 text-slate-400">暂无本地日志文件</td></tr>
+              <% } else { %>
+                <% files.forEach(f => { %>
+                <tr class="border-b border-slate-50 hover:bg-slate-50/50">
+                  <td class="px-5 py-3 text-slate-700"><%= f.nick_name || f.device_name || f.device_id %><span class="text-slate-400 text-xs ml-1"><%= f.device_id %></span></td>
+                  <td class="px-5 py-3 font-mono text-xs text-slate-600"><%= f.file_name %></td>
+                  <td class="px-5 py-3 text-slate-500 whitespace-nowrap"><%= f.size_text %></td>
+                  <td class="px-5 py-3 text-slate-500 whitespace-nowrap"><%= f.mtime_str %></td>
+                  <td class="px-5 py-3 text-slate-500 whitespace-nowrap"><%= f.uploaded_str %></td>
+                  <td class="px-5 py-3">
+                    <% if (f.has_content) { %>
+                    <a href="/admin/mdm/local_logs/download?device=<%= encodeURIComponent(f.device_id) %>&file=<%= encodeURIComponent(f.file_name) %>" class="btn-ghost text-xs">下载</a>
+                    <% } else { %>
+                    <span class="text-xs text-slate-400">未上传内容</span>
+                    <% } %>
+                  </td>
+                </tr>
+                <% }); %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../../partials/toast') %>
+  <script>
+    function applyFilter() {
+      const d = document.getElementById('deviceFilter').value;
+      location.href = '/admin/mdm/local_logs?device=' + encodeURIComponent(d);
+    }
+  </script>
+</body>
+</html>

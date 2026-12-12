@@ -1,0 +1,61 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+  // 内嵌 WebView（file:// 打包页）兜底：部分容器不返回真实 device-width，
+  // 导致断点失真、内容被撑出屏幕。此处按实际可视宽度修正 viewport。
+  (function () {
+    var embedded = (window.top !== window.self) ||
+      /;\swv\)/.test(navigator.userAgent) || /Version\/\d.*(Mobile|Safari)/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
+    document.documentElement.classList.toggle('is-embedded', embedded);
+    function sync() {
+      var w = Math.min(window.innerWidth || document.documentElement.clientWidth || 0, screen.width || 0);
+      var meta = document.querySelector('meta[name="viewport"]');
+      if (!meta || !w) return;
+      // 窄容器（<1024）强制按 CSS 像素铺满，避免被塞进 980px 虚拟视口
+      var content = w < 1024
+        ? 'width=' + w + ', initial-scale=1.0, viewport-fit=cover'
+        : 'width=device-width, initial-scale=1.0, viewport-fit=cover';
+      if (meta.getAttribute('content') !== content) meta.setAttribute('content', content);
+    }
+    sync();
+    window.addEventListener('resize', sync, { passive: true });
+    window.addEventListener('orientationchange', sync, { passive: true });
+  })();
+</script>
+<title><%= typeof title !== 'undefined' ? title : 'DRC Manager 管控台' %></title>
+<%# 打包为本地 HTML 时可将 assetBase 设为空字符串，生成相对路径。 %>
+<% const stylesheetBase = typeof assetBase === 'string' ? assetBase : '/'; %>
+<!-- 首屏等待静态样式加载，避免 WebView 切页时闪出未套样式的内容。修改视图类名后执行 npm run build:css -->
+<link rel="stylesheet" href="<%= stylesheetBase %>static/tailwind.css">
+<style>
+  body { background: #f8fafc; }
+  .brand-gradient { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%); }
+  .brand-text { background: linear-gradient(135deg, #6366f1, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .card { background: white; border-radius: 1rem; box-shadow: 0 1px 3px 0 rgba(0,0,0,0.04), 0 1px 2px 0 rgba(0,0,0,0.03); }
+  .btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; transition: opacity 0.2s; display: inline-flex; align-items: center; gap: 0.375rem; }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-ghost { background: white; border: 1px solid #e2e8f0; color: #475569; padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.375rem; }
+  .btn-ghost:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .btn-danger { background: #ef4444; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; transition: background 0.2s; display: inline-flex; align-items: center; gap: 0.375rem; }
+  .btn-danger:hover { background: #dc2626; }
+  .btn-success { background: #10b981; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; transition: background 0.2s; display: inline-flex; align-items: center; gap: 0.375rem; }
+  .btn-success:hover { background: #059669; }
+  .btn-warn { background: #f59e0b; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; transition: background 0.2s; display: inline-flex; align-items: center; gap: 0.375rem; }
+  .btn-warn:hover { background: #d97706; }
+  .input { width: 100%; padding: 0.625rem 0.875rem; background: white; border: 1px solid #e2e8f0; border-radius: 0.5rem; font-size: 0.875rem; color: #1e293b; transition: all 0.2s; }
+  .input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+  .badge { display: inline-flex; align-items: center; padding: 0.125rem 0.5rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .badge-amber { background: #fef3c7; color: #92400e; }
+  .badge-indigo { background: #e0e7ff; color: #3730a3; }
+  .badge-slate { background: #e2e8f0; color: #475569; }
+  .stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+</style>
+<% if (typeof admin !== 'undefined' && admin) { %>
+<link rel="stylesheet" href="<%= stylesheetBase %>static/admin.css">
+<% } %>

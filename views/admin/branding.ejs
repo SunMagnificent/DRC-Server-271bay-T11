@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><%- include('../partials/head', { admin: true, title: '品牌图标 · DRC Manager' }) %></head>
+<body>
+  <%- include('../partials/sidebar', { current: 'branding', username }) %>
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 class="text-lg font-semibold text-slate-800">品牌图标</h1>
+      <span class="text-xs text-slate-400">App 登录页 Logo / 应用显示名（客户端按版本号缓存，不重复下载）</span>
+    </header>
+
+    <div class="p-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-1">
+        <div class="card p-6">
+          <h2 class="text-base font-semibold text-slate-800 mb-4">当前图标</h2>
+          <div class="flex items-center justify-center p-6 bg-slate-50 rounded-xl mb-4">
+            <% if (has_logo) { %>
+              <img src="<%= branding.url %>" alt="当前图标" class="max-w-[120px] max-h-[120px] object-contain">
+            <% } else { %>
+              <div class="text-center text-slate-400 text-sm">
+                <div class="w-16 h-16 mx-auto mb-2 rounded-2xl bg-indigo-100 flex items-center justify-center text-indigo-500 text-2xl">🛡</div>
+                未配置，客户端显示内置图标
+              </div>
+            <% } %>
+          </div>
+          <div class="text-xs text-slate-500 space-y-1">
+            <div>版本号：<span class="font-mono text-slate-700"><%= branding.version || '（内置）' %></span></div>
+            <% if (branding.name) { %><div>应用显示名：<span class="text-slate-700"><%= branding.name %></span></div><% } %>
+          </div>
+          <% if (has_logo) { %>
+          <button type="button" class="btn-ghost mt-4 w-full justify-center" onclick="resetLogo()">恢复内置图标</button>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <div class="card p-6">
+          <h2 class="text-base font-semibold text-slate-800 mb-4">上传新图标</h2>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">应用显示名（可空，留空则沿用 App 内置名称）</label>
+              <input type="text" id="logoName" class="input" maxlength="60" value="<%= branding.name || '' %>" placeholder="如 DRC Manager">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">图标文件</label>
+              <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" class="input py-2">
+              <p class="text-xs text-slate-400 mt-1">支持 PNG / JPG / WEBP，不超过 <%= max_mb %>MB。建议正方形，客户端登录页显示为圆角图标。</p>
+            </div>
+            <div id="preview-wrap" class="hidden">
+              <div class="text-xs text-slate-500 mb-1">预览</div>
+              <div class="flex items-center justify-center p-4 bg-slate-50 rounded-xl">
+                <img id="preview" alt="预览" class="max-w-[120px] max-h-[120px] object-contain">
+              </div>
+            </div>
+            <button type="button" id="uploadBtn" class="btn-primary w-full justify-center py-2.5" onclick="uploadLogo()">上传并生效</button>
+            <p class="text-xs text-slate-400">
+              提示：客户端只在“版本号变化”时下载图片；重复上传同一张图片内容不会产生额外流量。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../partials/toast') %>
+  <script>
+    const fileInput = document.getElementById('logoFile');
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const img = document.getElementById('preview');
+      img.src = url;
+      document.getElementById('preview-wrap').classList.remove('hidden');
+    });
+
+    async function uploadLogo() {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) { showToast('请选择图片文件', 'warn'); return; }
+      const btn = document.getElementById('uploadBtn');
+      btn.disabled = true;
+      try {
+        const r = await fetch('/admin/branding', {
+          method: 'POST',
+          headers: {
+            'Content-Type': file.type || 'application/octet-stream',
+            'X-Logo-Name': encodeURIComponent(document.getElementById('logoName').value || '')
+          },
+          body: file
+        });
+        // 体积超限时 body-parser 直接返回 413 的 HTML，不是 JSON —— 这里兜住，避免只看到解析错误
+        const text = await r.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (_) {
+          data = { success: false, message: '上传失败（HTTP ' + r.status + '，文件可能超过 <%= max_mb %>MB）' };
+        }
+        showToast(data.message, data.success ? 'success' : 'error');
+        if (data.success) setTimeout(() => location.reload(), 700);
+      } catch (e) {
+        showToast('上传失败: ' + e.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function resetLogo() {
+      if (!confirm('确认恢复内置图标？')) return;
+      const r = await postJson('/admin/branding/reset', {});
+      showToast(r.message, r.success ? 'success' : 'error');
+      if (r.success) setTimeout(() => location.reload(), 700);
+    }
+  </script>
+</body>
+</html>

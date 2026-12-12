@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <%- include('../partials/head', { title: '聊天 · DRC Manager' }) %>
+  <style>
+    body { background: #fff; }
+    .conv-sidebar { width: 280px; border-right: 1px solid #e5e7eb; overflow-y: auto; background: #f9fafb; flex-shrink: 0; }
+    .conv-item { display: flex; align-items: center; padding: 10px 16px; cursor: pointer; transition: background .1s; gap: 10px; border-bottom: 1px solid #f3f4f6; }
+    .conv-item:hover { background: #e5e7eb; }
+    .conv-item.active { background: #dbeafe; }
+    .conv-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 16px; flex-shrink: 0; }
+    .conv-info { flex: 1; min-width: 0; }
+    .conv-title { font-size: 14px; font-weight: 600; color: #1f2937; display: flex; justify-content: space-between; }
+    .conv-preview { font-size: 12px; color: #9ca3af; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 1px; }
+    .conv-time { font-size: 10px; color: #9ca3af; flex-shrink: 0; }
+    .unread-badge { background: #2563eb; color: #fff; border-radius: 10px; padding: 0 6px; font-size: 10px; line-height: 18px; font-weight: 600; }
+    .msg-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .msg-list { flex: 1; overflow-y: auto; padding: 12px 16px; background: #f3f4f6; }
+    .msg-bubble { max-width: 60%; padding: 8px 12px; border-radius: 16px; font-size: 14px; line-height: 1.4; margin-bottom: 4px; position: relative; }
+    .msg-bubble.me { background: #2563eb; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .msg-bubble.other { background: #fff; color: #1f2937; align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid #e5e7eb; }
+    .msg-time { font-size: 10px; color: inherit; opacity: .6; text-align: right; margin-top: 2px; }
+    .msg-sender { font-size: 11px; font-weight: 600; color: #2563eb; margin-bottom: 2px; }
+    .msg-label { display: inline-block; color: #fff; font-size: 10px; font-weight: 700; border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
+    .date-sep { text-align: center; font-size: 11px; color: #9ca3af; padding: 8px 0; }
+    .chat-input { display: flex; gap: 8px; padding: 10px 12px; background: #fff; border-top: 1px solid #e5e7eb; }
+    .chat-input input { flex: 1; border: 1px solid #d1d5db; border-radius: 20px; padding: 8px 14px; font-size: 14px; outline: none; }
+    .chat-input input:focus { border-color: #2563eb; }
+    .chat-image { display:block; max-width:240px; max-height:280px; border-radius:10px; object-fit:contain; }
+    .image-expired { color:#8b95a5; font-style:italic; }
+  </style>
+</head>
+<body>
+  <%- include('../partials/sidebar', { current: 'chat', username }) %>
+  <main class="md:ml-60" style="height:100vh;display:flex;flex-direction:column;">
+    <header class="h-14 border-b border-slate-200 flex items-center px-6 shrink-0 bg-white">
+      <h1 class="text-lg font-semibold text-slate-800">聊天</h1>
+    </header>
+    <div style="display:flex;flex:1;min-height:0;">
+      <!-- 左侧对话列表 -->
+      <div class="conv-sidebar" id="conv-list">
+        <div style="padding:12px 16px;font-size:12px;color:#6b7280;font-weight:600;">对话</div>
+      </div>
+      <!-- 右侧消息区域 -->
+      <div class="msg-area" id="msg-area">
+        <div class="msg-list" id="msg-list">
+          <div style="text-align:center;color:#9ca3af;padding:40px 0;font-size:14px;">选择一个对话</div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="input" maxlength="500" placeholder="消息" autocomplete="off" />
+          <button onclick="sendMsg()" style="background:#2563eb;color:#fff;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;">➤</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const adminName = '<%= username %>';
+    let ws = null;
+    let currentConvId = null;
+    let lastId = 0;
+    let convMeta = {};   // 会话数据缓存（增量更新用，避免整页重拉）
+    let labelMap = {};   // 当前群聊的成员标签
+    let lastDate = '';   // 当前消息区日期（增量追加用）
+    let token = '';
+    const list = document.getElementById('msg-list');
+    const input = document.getElementById('input');
+    const convList = document.getElementById('conv-list');
+
+    function fmtTime(iso) {
+      try { return new Date(iso).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); } catch(_) {}
+      return (iso||'').substring(11,16);
+    }
+
+    function dateLabel(iso) {
+      try {
+        const d = new Date(iso); const now = new Date();
+        const diff = now - d;
+        if (diff < 86400000) return '今天';
+        if (diff < 172800000) return '昨天';
+        return d.toLocaleDateString('zh-CN', {month:'numeric',day:'numeric'});
+      } catch(_) { return ''; }
+    }
+
+    function renderConv(conv) {
+      convMeta[conv.id] = conv;
+      let div = convList.querySelector('.conv-item[data-id="' + conv.id + '"]');
+      if (!div) {
+        div = document.createElement('div');
+        div.dataset.id = conv.id;
+        div.onclick = function() { loadMessages(this.dataset.id, this.dataset.isGroup === 'true', this.dataset.title); };
+        convList.appendChild(div);
+      }
+      div.className = 'conv-item' + (conv.id === currentConvId ? ' active' : '');
+      div.dataset.id = conv.id;
+      div.dataset.isGroup = conv.is_group;
+      div.dataset.title = conv.title;
+      div.innerHTML = '<div class="conv-avatar" style="background:' + (conv.is_group ? '#2563eb' : '#10b981') + '">' + escapeHtml(conv.avatar || '?') + '</div>' +
+        '<div class="conv-info">' +
+          '<div class="conv-title"><span>' + escapeHtml(conv.title) + '</span><span class="conv-time">' + (conv.last_time ? fmtTime(conv.last_time) : '') + '</span></div>' +
+          '<div class="conv-preview">' + escapeHtml(conv.last_message || '暂无消息') + '</div>' +
+        '</div>' +
+        (conv.unread_count > 0 ? '<span class="unread-badge">' + conv.unread_count + '</span>' : '');
+    }
+
+    function escapeHtml(text) {
+      const d = document.createElement('div');
+      d.textContent = text;
+      return d.innerHTML;
+    }
+
+    async function loadConvs() {
+      try {
+        token = await getToken();
+        const r = await fetch('/api/conversations', { headers:{'Authorization':'Bearer ' + token} });
+        const j = await r.json();
+        if (j.success && j.data) {
+          convList.innerHTML = '<div style="padding:12px 16px;font-size:12px;color:#6b7280;font-weight:600;">对话</div>';
+          j.data.forEach(renderConv);
+          const first = convList.querySelector('.conv-item');
+          if (first && !currentConvId) first.click();
+        }
+      } catch(_) {}
+    }
+
+    async function getToken() {
+      const r = await fetch('/api/admin/ws-token');
+      const j = await r.json();
+      return j.token;
+    }
+
+    async function loadMessages(convId, isGroup, title) {
+      currentConvId = convId;
+      convList.querySelectorAll('.conv-item').forEach(function(el) { el.classList.remove('active'); });
+      var activeEl = convList.querySelector('.conv-item[data-id="' + convId + '"]');
+      if (activeEl) activeEl.classList.add('active');
+
+      list.innerHTML = '';
+      lastId = 0;
+
+      var msgs = [];
+      try {
+        token = await getToken();
+        var url = isGroup
+          ? '/api/chat/messages?after=0&limit=200&group_id=' + encodeURIComponent(convId.replace('group:', '')) + '&latest=1'
+          : '/api/chat/private/messages?with=' + encodeURIComponent(title) + '&after=0&limit=200&latest=1';
+        var r = await fetch(url, { headers:{'Authorization':'Bearer ' + token} });
+        var j = await r.json();
+        if (j.success) msgs = j.data || [];
+      } catch(_) {}
+
+      // 群聊加载成员标签（TG 风格：名字在左，彩色标签在右）
+      labelMap = {};
+      if (isGroup) {
+        try {
+          var gid = convId.replace('group:', '');
+          var mr = await fetch('/api/groups/' + encodeURIComponent(gid) + '/members', { headers:{'Authorization':'Bearer ' + token} });
+          var mj = await mr.json();
+          if (mj.success) (mj.data || []).forEach(function(mm) {
+            if (mm.label_text) {
+              if (!mm.label_color) mm.label_color = '#2B6ED7';
+              labelMap[mm.username] = mm;
+            }
+          });
+        } catch(_) {}
+      }
+
+      lastDate = '';
+      msgs.forEach(function(m) {
+        var senderName = m.username || m.from_username || '';
+        renderMessageRow(m, senderName !== '' && senderName === adminName);
+      });
+      list.scrollTop = list.scrollHeight;
+      // 打开会话即标记已读，清掉左侧未读角标
+      if (lastId > 0) {
+        try {
+          var readBody = isGroup
+            ? { group_id: parseInt(convId.replace('group:', ''), 10) || undefined, lastReadId: lastId }
+            : { targetUser: title, lastReadId: lastId };
+          await fetch(isGroup ? '/api/chat/mark-read' : '/api/chat/private/mark-read', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+            body: JSON.stringify(readBody)
+          });
+          clearActiveUnread(); // 本地清零即可，不再整页刷新
+        } catch(_) {}
+      }
+    }
+
+    function parseConvFromItem(item) {
+      return {
+        id: item.dataset.id,
+        is_group: item.dataset.isGroup === 'true',
+        title: item.dataset.title,
+        avatar: (item.querySelector('.conv-avatar') || {}).textContent || '?',
+        last_message: (item.querySelector('.conv-preview') || {}).textContent || '',
+        last_time: (item.querySelector('.conv-time') || {}).textContent || ''
+      };
+    }
+
+    // 收到消息时更新会话列表项（预览/时间/未读），不整页重拉
+    function updateConvFromMessage(convId, message, isIncoming) {
+      var item = convList.querySelector('.conv-item[data-id="' + convId + '"]');
+      var base = convMeta[convId] || (item ? parseConvFromItem(item) : null);
+      var isGroup = convId.indexOf('group:') === 0;
+      var title = base ? base.title : (message.username || '会话');
+      var avatar = base && base.avatar ? base.avatar : ((title || '?').charAt(0) || '?');
+      var preview = isGroup
+        ? (message.username + ': ' + message.content)
+        : (isIncoming ? message.content : '我: ' + message.content);
+      var oldUnread = convMeta[convId] ? (convMeta[convId].unread_count || 0) : 0;
+      renderConv({
+        id: convId,
+        title: title,
+        avatar: avatar,
+        last_message: preview,
+        last_time: message.createdAt,
+        unread_count: isIncoming ? oldUnread + 1 : oldUnread,
+        is_group: isGroup
+      });
+    }
+
+    // 未读推送：按会话就地更新角标（打开中的会话视为已读，强制 0）
+    function applyUnread(groupMap, privateMap) {
+      Object.keys(groupMap || {}).forEach(function(gid) {
+        var key = 'group:' + gid;
+        var conv = convMeta[key];
+        if (!conv) return;
+        conv.unread_count = key === currentConvId ? 0 : (groupMap[gid] || 0);
+        renderConv(conv);
+      });
+      Object.keys(privateMap || {}).forEach(function(peer) {
+        var key = 'private:' + peer;
+        var conv = convMeta[key];
+        if (!conv) return;
+        conv.unread_count = key === currentConvId ? 0 : (privateMap[peer] || 0);
+        renderConv(conv);
+      });
+    }
+
+    function clearActiveUnread() {
+      if (!currentConvId || !convMeta[currentConvId]) return;
+      if ((convMeta[currentConvId].unread_count || 0) > 0) {
+        convMeta[currentConvId].unread_count = 0;
+        renderConv(convMeta[currentConvId]);
+      }
+    }
+
+    // 增量渲染单条消息（日期分隔/标签/回执）
+    function renderMessageRow(m, isMe) {
+      var d = dateLabel(m.created_at);
+      if (d !== lastDate) {
+        lastDate = d;
+        var sep = document.createElement('div');
+        sep.className = 'date-sep'; sep.textContent = d;
+        list.appendChild(sep);
+      }
+      var bubble = document.createElement('div');
+      var senderName = m.username || m.from_username || '';
+      bubble.className = 'msg-bubble ' + (isMe ? 'me' : 'other');
+      var label = !isMe && senderName ? labelMap[senderName] : null;
+      var senderHtml = !isMe && senderName ? '<div class="msg-sender"><span>' + escapeHtml(senderName) + '</span>' +
+        (label ? ' <span class="msg-label" style="background:' + escapeHtml(label.label_color) + '">' + escapeHtml(label.label_text) + '</span>' : '') + '</div>' : '';
+      var timeStr = fmtTime(m.created_at);
+      var checkMarks = isMe ? (m.is_read ? ' ✓✓' : ' ✓') : '';
+      var bodyHtml = m.message_type === 'image'
+        ? (m.image_url ? '<a href="' + escapeHtml(m.image_url) + '" target="_blank"><img class="chat-image" src="' + escapeHtml(m.image_url) + '" alt="聊天图片"></a>' : '<span class="image-expired">图片已过期</span>')
+        : escapeHtml(m.content || '');
+      bubble.innerHTML = senderHtml + '<div>' + bodyHtml + '</div><div class="msg-time">' + timeStr + checkMarks + '</div>';
+      list.appendChild(bubble);
+      lastId = Math.max(lastId, m.id);
+    }
+
+    // 打开中的会话收到新消息：直接追加气泡并标记已读
+    function appendIncoming(message) {
+      renderMessageRow(message, message.username === adminName);
+      list.scrollTop = list.scrollHeight;
+      clearActiveUnread();
+      if (lastId > 0 && currentConvId) {
+        var isGroup = currentConvId.indexOf('group:') === 0;
+        var activeItem = convList.querySelector('.conv-item.active');
+        var body = isGroup
+          ? { group_id: parseInt(currentConvId.replace('group:', ''), 10) || undefined, lastReadId: lastId }
+          : { targetUser: activeItem ? activeItem.dataset.title : '', lastReadId: lastId };
+        fetch(isGroup ? '/api/chat/mark-read' : '/api/chat/private/mark-read', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+          body: JSON.stringify(body)
+        }).catch(function(){});
+      }
+    }
+
+    async function sendMsg() {
+      var text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      try {
+        var activeItem = convList.querySelector('.conv-item.active');
+        var body = { content: text };
+        if (activeItem && activeItem.dataset.isGroup === 'true') {
+          body.group_id = parseInt(activeItem.dataset.id.replace('group:', '')) || undefined;
+        } else if (activeItem) {
+          body.target = activeItem.dataset.title;
+        }
+        await fetch('/admin/chat/send', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(body)
+        });
+        var activeItem = convList.querySelector('.conv-item.active');
+        if (activeItem) {
+          setTimeout(function() {
+            loadMessages(activeItem.dataset.id, activeItem.dataset.isGroup === 'true', activeItem.dataset.title);
+          }, 200);
+        }
+      } catch(_) {}
+    }
+
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+    });
+
+    async function connectWS() {
+      var token = await getToken();
+      var proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      ws = new WebSocket(proto + '//' + location.host + '/ws/admin?token=' + encodeURIComponent(token));
+      ws.onmessage = function(e) {
+        try {
+          var msg = JSON.parse(e.data);
+          if (msg.type === 'chat_message') {
+            var m = msg.message || {};
+            var convId = msg.chat_type === 'group'
+              ? ('group:' + (msg.group_id || m.group_id || ''))
+              : ('private:' + (m.username === adminName ? (msg.target || '') : (m.username || '')));
+            if (convId === 'group:' || convId === 'private:') return;
+            updateConvFromMessage(convId, m, m.username !== adminName);
+            if (convId === currentConvId) {
+              appendIncoming(m);
+            }
+          } else if (msg.type === 'unread_update') {
+            applyUnread(msg.group_unread || {}, msg.private_unread || {});
+          } else if (msg.type === 'label_update') {
+            var gid = parseInt(msg.group_id, 10);
+            if (gid && currentConvId === 'group:' + gid) {
+              var meta = convMeta[currentConvId] || {};
+              loadMessages(currentConvId, true, meta.title || '');
+            }
+          }
+        } catch(_) {}
+      };
+      ws.onclose = function() { setTimeout(connectWS, 3000); };
+    }
+
+    loadConvs();
+    connectWS();
+  </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><%- include('../partials/head', { admin: true, title: '公告管理 · DRC Manager' }) %></head>
+<body>
+  <%- include('../partials/sidebar', { current: 'announcements', username }) %>
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 class="text-lg font-semibold text-slate-800">公告管理</h1>
+    </header>
+
+    <div class="p-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- 发布 -->
+      <div class="lg:col-span-1">
+        <div class="card p-6">
+          <h2 class="text-base font-semibold text-slate-800 mb-4">发布新公告</h2>
+          <form id="ann-form" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">标题</label>
+              <input type="text" name="title" required maxlength="200" class="input" placeholder="公告标题">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">内容</label>
+              <textarea name="content" required rows="5" class="input" style="resize:vertical" placeholder="公告正文"></textarea>
+            </div>
+            <div class="flex items-center">
+              <input type="checkbox" name="showAlways" id="showAlways" class="w-4 h-4 rounded border-slate-300">
+              <label for="showAlways" class="ml-2 text-sm text-slate-700">每次启动都显示</label>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">优先级</label>
+                <input type="number" name="priority" value="0" min="-1000" max="1000" class="input">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">卡片颜色</label>
+                <select name="color" class="input"><option value="green">绿色</option><option value="orange">橙色</option></select>
+              </div>
+            </div>
+
+            <!-- 更新公告字段 -->
+            <div class="border-t border-slate-200 pt-4 mt-2">
+              <h3 class="text-sm font-semibold text-slate-800 mb-3">更新公告（可选）</h3>
+              <div class="mb-3">
+                <label class="block text-xs font-medium text-slate-600 mb-1">更新类型</label>
+                <select name="updateType" class="input text-sm">
+                  <option value="">普通公告</option>
+                  <option value="forced">强制更新</option>
+                  <option value="nonforced">非强制更新</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-medium text-slate-600 mb-1">更新标题</label>
+                <input type="text" name="updateTitle" class="input" placeholder="发现新版本 v2.0.0">
+              </div>
+              <div class="mb-3">
+                <label class="block text-xs font-medium text-slate-600 mb-1">目标版本号 (versionCode)</label>
+                <input type="number" name="updateVersionCode" class="input" placeholder="如: 2">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">下载直链</label>
+                <input type="url" name="updateUrl" class="input" placeholder="https://...">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary w-full justify-center py-2.5">发布公告</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 历史列表 -->
+      <div class="lg:col-span-2">
+        <div class="card p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-semibold text-slate-800">历史公告</h2>
+            <span class="badge badge-slate"><%= announcements.length %> 条</span>
+          </div>
+          <% if (announcements.length === 0) { %>
+          <div class="text-center py-16 text-slate-400 text-sm">暂无公告</div>
+          <% } else { %>
+          <div class="space-y-3">
+            <% announcements.forEach(a => { %>
+            <div class="p-4 bg-slate-50 rounded-xl">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-semibold text-slate-800"><%= a.title %></h3>
+                  <span class="badge badge-indigo">v<%= a.version %></span>
+                  <% if (a.update_type === 'forced') { %><span class="badge badge-red">强制更新</span><% } %>
+                  <% if (a.update_type === 'nonforced') { %><span class="badge badge-amber">非强制更新</span><% } %>
+                  <% if (a.show_always) { %><span class="badge badge-slate">始终显示</span><% } %>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-400"><%= new Date(a.publish_date).toLocaleString('zh-CN') %></span>
+                  <button onclick="deleteAnnouncement(<%= a.id %>)" class="text-xs text-red-400 hover:text-red-600 transition">删除</button>
+                </div>
+              </div>
+              <div class="text-sm text-slate-600 whitespace-pre-wrap"><%= a.content %></div>
+              <% if (a.update_type) { %>
+              <div class="mt-2 flex gap-3 text-xs text-slate-500">
+                <% if (a.update_title) { %><span>更新标题: <%= a.update_title %></span><% } %>
+                <% if (a.update_version_code) { %><span>目标版本: <%= a.update_version_code %></span><% } %>
+                <% if (a.update_url) { %><span>链接: <%= a.update_url.substring(0,40) %>...</span><% } %>
+              </div>
+              <% } %>
+            </div>
+            <% }); %>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../partials/toast') %>
+  <script>
+    document.getElementById('ann-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const updateType = fd.get('updateType') || '';
+      const data = {
+        title: fd.get('title'),
+        content: fd.get('content'),
+        showAlways: fd.get('showAlways') === 'on',
+        updateType: updateType,
+        updateVersionCode: updateType ? parseInt(fd.get('updateVersionCode')) : null,
+        updateUrl: fd.get('updateUrl') || '',
+        updateTitle: fd.get('updateTitle') || ''
+      };
+      const r = await postJson('/admin/announcements/publish', data);
+      showToast(r.message, r.success ? 'success' : 'error');
+      if (r.success) setTimeout(()=>location.reload(), 800);
+    });
+    async function deleteAnnouncement(id) {
+      if (!confirm('确认删除此公告？')) return;
+      const r = await postJson('/admin/announcements/delete', { id });
+      showToast(r.message, r.success ? 'success' : 'error');
+      if (r.success) location.reload();
+    }
+  </script>
+</body>
+</html>

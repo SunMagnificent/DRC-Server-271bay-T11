@@ -1,0 +1,82 @@
+:root{font:16px system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#173b32;background:#f6efe3;--green:#16483a;--gold:#efce86}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header{min-height:62px;padding:12px clamp(16px,5vw,70px);background:#12392f;color:#fff6df;display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:inherit}header strong{border:1px solid #ffffff36;border-radius:99px;background:#ffffff0d;padding:5px 11px;color:var(--gold);white-space:nowrap}main{max-width:1030px;margin:24px auto;padding:0 14px 28px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(32px,8vw,62px);letter-spacing:.04em}h2{font-size:24px}small,label{font-weight:650;letter-spacing:.07em}label{display:block;margin:8px 0}button,input,select{font:inherit}button{border:0;border-radius:12px;background:var(--green);color:#fff;padding:10px 15px;font-weight:700;cursor:pointer;min-height:42px}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e4aa37;outline-offset:2px}input,select{width:100%;padding:9px 10px;border:1px solid #b9c0ad;border-radius:10px;background:#fffdf6;color:#173b32}input{text-transform:uppercase;letter-spacing:.16em}form>button{margin-top:10px}.secondary{background:#eae7d7;color:var(--green)}.hero{position:relative;overflow:hidden;border-radius:25px;background:radial-gradient(ellipse at 85% 85%,#36725a,#123c31 70%);color:#fff7e1;padding:clamp(20px,5vw,48px);box-shadow:0 10px 36px #19352725}.hero p{color:#e7e6ca}.hero button{background:var(--gold);color:#26392c}.illustration{position:absolute;right:12%;top:24%;pointer-events:none;opacity:.8;display:flex}.illustration i{background:#fff9e9;border:1px solid #d3a759;border-radius:10px;font:700 clamp(18px,5vw,45px) Georgia;padding:5px 20px;color:#153b30;box-shadow:0 7px 14px #102b26aa;transform:rotate(17deg)}.illustration i:first-child{color:#b13e38;transform:rotate(-17deg) translateX(14px)}.lobbyGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.paper{padding:clamp(14px,3vw,28px);border:1px solid #e2d5b9;background:#fffaf0;border-radius:19px;box-shadow:0 6px 20px #433d2610}.paper small{display:block;color:#74694e;margin-bottom:7px}ol{padding:0;list-style:none;margin:0;max-height:290px;overflow:auto}li,#scores>div{display:flex;justify-content:space-between;gap:10px;padding:8px;border-bottom:1px solid #e4decc;overflow-wrap:anywhere}#myRank{font-size:13px;color:#765926}.codeBar,.actions,.dialogTitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.codeBar>div{margin-right:auto}.codeBar strong{font:700 25px monospace;letter-spacing:.13em}#settings{margin:16px 0;color:#655d48}#seats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.seat{min-width:0;border-radius:13px;padding:8px;overflow-wrap:anywhere;background:#eaeadd}.seat b,.seat small{display:block}.seat small{margin:4px 0 0;letter-spacing:0}.table{min-height:415px;border:2px solid #ad8f52;border-radius:25px;box-shadow:inset 0 0 0 5px #183f32,0 8px 30px #142d2740;background:radial-gradient(ellipse at 50% 34%,#397a60,#123c30 75%);color:#fff8e6;padding:clamp(12px,3vw,28px)}.tableTop,.opponents{display:flex;justify-content:space-between;gap:8px;font-size:13px}.opponents{margin:9px 0}.table .seat{background:#0d2c26b5;border:1px solid #ffffff30;max-width:44%;min-width:min(30%,105px)}.table .seat.active{border-color:#ffe1a0;box-shadow:0 0 14px #ffcf7455}.table small{color:#f0d796}.table #self{margin:6px auto;text-align:center}.table .actions{justify-content:center;margin-top:8px;min-height:42px}.table button:not(.card){background:var(--gold);color:#26392c}.table button.secondary:not(.card){background:#d7e0d2}#bottom,#desk,#activity{text-align:center;min-height:25px}#desk{min-height:45px;padding:5px;font-weight:700}#activity,#bottom{color:#e9d9a9;font-size:13px}#counter{font-size:13px;text-align:center}#counts{padding:7px}#hand{display:flex;justify-content:center;isolation:isolate;padding-top:15px;min-height:78px;overflow-x:auto;overflow-y:hidden}.card{flex:0 0 clamp(33px,7vw,64px);padding:4px;background:#fff9e9;color:#16383a;border:1px solid #b7a586;border-radius:7px;min-height:61px;text-align:left;align-self:start;box-shadow:0 3px 5px #0004}.card+.card{margin-left:calc(clamp(33px,7vw,64px) * -.53)}.card.red,.red{color:#b12c3e}.card.chosen{transform:translateY(-12px);background:#ffe4a7;border-color:#c98731}.card small{display:block;color:inherit}.pip{display:inline-block;background:#fff4da;border-radius:5px;margin:2px;padding:3px 5px;color:#173a34}.pip.red{color:#ae2b39}#score{margin-top:14px}#notice{position:sticky;bottom:10px;margin:10px 0;background:#292c25;color:#fff9df;border-radius:10px;padding:12px 15px;z-index:10}dialog{width:min(460px,calc(100vw - 26px));border:1px solid #e2d5b9;border-radius:19px;background:#fffaf0;color:inherit;padding:20px;box-shadow:0 12px 50px #0005}dialog::backdrop{background:#172b25aa}.dialogTitle{justify-content:space-between}.dialogTitle h2{margin:0}dialog p{margin:9px 0;color:#655d48}a{color:var(--green)}@media(max-width:550px){.lobbyGrid{grid-template-columns:1fr}.illustration{right:7%;top:25%}.illustration i{padding:4px 10px}.paper,.table{border-radius:15px}main{margin-top:13px;padding-inline:8px}header{padding-inline:10px}.table .seat{font-size:13px}.card{flex-basis:clamp(25px,8.2vw,44px);font-size:13px}.card+.card{margin-left:calc(clamp(25px,8.2vw,44px) * -.50)}}
+/* Android WebView 版本早于 CSS clamp() 和原生 dialog 时也可正常操作。 */
+.modal{position:fixed;z-index:20;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:#172b25;background:rgba(23,43,37,.67);padding:13px}
+.modal form{width:100%;max-width:460px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2d5b9;border-radius:19px;background:#fffaf0;color:inherit;padding:20px;box-shadow:0 12px 50px #0005}.modal p{margin:9px 0;color:#655d48}
+@supports not (width:clamp(1px,2px,3px)){header{padding:12px}.hero,.paper,.table{padding:16px}h1{font-size:38px}.illustration i{font:700 26px Georgia}.card{flex-basis:32px}.card+.card{margin-left:-16px}}
+
+/* In play, use the entire WebView without changing the lobby layout. */
+body.inGame{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:#10392e;overflow-wrap:break-word}
+.inGame header{flex:none;min-height:38px;padding:5px 10px;padding-top:calc(5px + env(safe-area-inset-top));font-size:12px;background:#0b2c24}
+.inGame header strong{padding:3px 8px}
+.inGame main,.inGame #game{display:flex;flex:1 0 auto;flex-direction:column;width:100%;max-width:none;min-width:0;margin:0;padding:0}
+.inGame .table{display:flex;flex:1 0 auto;flex-direction:column;min-height:0;border:0;border-radius:0;box-shadow:none;padding:8px 10px 4px;padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right));padding-bottom:calc(4px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 34%,#2d7256,#10392e 83%)}
+.tableTop{color:#e6eddf}
+.opponents{margin:6px 0}
+.table .seat{min-width:0;max-width:48%;padding:5px 8px;border-radius:9px;border-color:rgba(255,255,255,.26);word-break:break-word;overflow-wrap:break-word}
+.opponents .seat{width:44%}
+.table .seat b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.table .seat small{margin:2px 0 0}
+.table .seat.active{border-color:#ffdb82;box-shadow:inset 0 0 0 1px #ffdb82;background:#173c2d}
+.turnMark{display:inline-block;margin-right:5px;color:#ffe196;font-weight:700}
+#bottom{min-height:19px}
+.tableCenter{display:flex;flex:1 0 auto;min-height:71px;flex-direction:column;justify-content:center;padding:2px 0}
+#desk{min-height:27px;padding:1px 0;font-size:14px}
+#activity{min-height:19px;color:#f2e5c3}
+#counter{width:100%;max-width:660px;margin:4px auto 0;background:#0c2b23;border:1px solid #93ac83;border-radius:8px;color:#fff7e4;text-align:left}
+#counter summary{padding:6px 8px;color:#ffe197;font-weight:700;cursor:pointer}
+#counter summary span{font-size:12px;font-weight:400;color:#f1edd7}
+#counts{display:flex;justify-content:center;padding:0 3px 4px}
+.countCell{flex:1 1 0;min-width:0;text-align:center;border-left:1px solid #536c55;font-size:14px;font-weight:700;line-height:16px}
+.countCell:first-child{border-left:0}
+.countCell small{display:block;color:#ece0bd;font-size:10px;white-space:nowrap;letter-spacing:0}
+.countCell.emptyCount{color:#afc0b5}
+.myArea{width:100%;max-width:1200px;align-self:center}
+.myStatus{display:flex;align-items:center;justify-content:space-between;margin:5px 0 1px}
+.table #self{margin:0 7px 0 0;text-align:left;flex:0 1 43%;font-size:12px}
+#turnHint{flex:1 1 0;text-align:center;background:#0c2b23;border:1px solid #829789;border-radius:8px;padding:7px 3px;font-size:14px;color:#fff7e4}
+.table.myTurn #turnHint{background:#ffe197;border-color:#ffe197;color:#201b0f;font-size:16px}
+#hand{display:block;min-height:0;padding:0;overflow:visible}
+.handRow{display:flex;margin:0 auto;height:71px}
+#hand .card{position:relative;display:block;flex:1 1 0;min-width:0;min-height:0;height:69px;align-self:auto;padding:0;margin:0;background:transparent;border:0;border-radius:0;box-shadow:none;transform:none;color:#15382e;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#hand .card.red{color:#a41932}
+.cardFace{position:absolute;top:7px;left:0;width:calc(100% - 1px);height:calc(100% - 7px);border:1px solid #b2a185;border-radius:6px;background:#fff9e9;pointer-events:none;padding:4px 2px;text-align:left;font-size:16px;line-height:1;box-shadow:0 2px 3px rgba(0,0,0,.36)}
+.cardFace small{font-size:14px;margin-top:3px}
+.cardFace .joker{display:inline-block;max-width:1em;font-size:12px;line-height:1.02;word-break:break-all}
+.card.chosen .cardFace{transform:translateY(-7px);background:#ffe299;border-color:#9d560c;box-shadow:inset 0 3px #a85808,0 2px 3px rgba(0,0,0,.42)}
+#hand .card:focus{outline:2px solid #ffd77c;outline-offset:-2px}
+#hand .card:focus:not(:focus-visible){outline:none}
+.table #controls{display:flex;flex-wrap:nowrap;justify-content:center;min-height:48px;margin-top:5px}
+#controls button{min-height:46px;padding:7px 10px;margin:0 3px;min-width:58px;touch-action:manipulation}
+#controls .playMain{background:#ffe197;color:#201b0f;flex:1 1 138px;max-width:240px;font-size:18px;box-shadow:0 2px 0 #9a6e29}
+#controls .playMain:disabled{opacity:1;color:#fff8e7;background:#425b4c;border:1px solid #a8b5a3;box-shadow:none}
+#pickHint{text-align:center;min-height:16px;font-size:12px;color:#f4e9c9}
+.inGame #notice{position:fixed;left:10px;right:10px;top:42px;bottom:auto;margin:0 auto;max-width:540px;pointer-events:none}
+/* Short screens keep both rows and the play action together. */
+@media (max-height:580px){
+  .inGame header{min-height:32px}
+  .inGame .table{padding-top:4px}
+  .tableTop{line-height:16px}
+  .opponents{margin:3px 0}
+  .table .seat{padding:3px 6px;font-size:12px;line-height:15px}
+  .table .seat small{font-size:11px;line-height:13px;margin:1px 0 0}
+  #bottom{min-height:18px;line-height:16px}
+  .tableCenter{min-height:41px}
+  #desk{min-height:21px;line-height:16px}
+  #desk .pip,#bottom .pip{margin:1px;padding:2px 4px}
+  #activity{min-height:15px;line-height:15px}
+  #counter summary{padding:4px 7px;line-height:16px}
+  #counts{padding-bottom:3px}
+  .countCell{line-height:13px}
+  .myStatus{margin-top:4px}
+  #turnHint,.table.myTurn #turnHint{padding-top:5px;padding-bottom:5px;line-height:20px}
+  .handRow{height:56px}
+  #hand .card{height:54px}
+  .table #controls{margin-top:3px}
+  #pickHint{line-height:16px}
+}
+@media (max-height:470px) and (min-width:540px){
+  .inGame header{min-height:28px;padding-bottom:3px;padding-top:3px;padding-top:calc(3px + env(safe-area-inset-top))}
+  .tableCenter{min-height:31px;padding:0}
+  #desk{min-height:18px}
+  #counter summary{padding-top:2px;padding-bottom:2px}
+}

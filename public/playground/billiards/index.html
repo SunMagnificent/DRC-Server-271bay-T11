@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1816"><title>台球 · DRC 游乐场</title>
+<link rel="stylesheet" href="style.css?v=admin2">
+<script src="engine.js?v=admin2" defer></script><script src="../doudizhu/rtc.js" defer></script><script src="game.js?v=admin2" defer></script>
+</head>
+<body>
+<main id="menu" class="panel">
+  <a class="back" href="../">‹ 返回大厅</a><p class="eyebrow">GAME 04 · 8 BALL</p><h1>台球</h1><p>休闲双人 8 球。和身边的人轮流打，或叫好友来一局。</p>
+  <div class="menu-actions"><a class="button primary" href="?local=1">本地双人</a><button id="online">联机</button></div>
+  <p id="startupStatus" role="status" hidden>台球加载失败。请重新打开游戏；如果仍无法进入，请更新 Android 系统 WebView 或用浏览器打开。</p>
+  <noscript><p>台球需要启用 JavaScript 才能开始。</p></noscript>
+  <section id="onlineMenu" hidden>
+    <form id="create"><label for="mode">联机方式</label><div class="inline"><select id="mode"><option value="server">服务器（推荐）</option><option value="lan">本地网络直连</option><option value="p2p">点对点</option></select><button class="primary">创建房间</button></div></form>
+    <form id="join"><label for="code">已有房间码</label><div class="inline"><input id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="输入 8 位房间码" required><button>加入房间</button></div></form>
+  </section>
+</main>
+<main id="waiting" class="panel" hidden>
+  <button class="back" id="leave">‹ 退出房间</button><p class="eyebrow">8 BALL · ONLINE</p><h1>台球等候室</h1><p id="transport"></p>
+  <div class="room-code"><div><span>8 位房间码</span><b id="roomCode"></b></div><button id="copy">复制</button></div>
+  <div id="players" class="seats"></div><p id="connection" role="status"></p>
+  <div class="menu-actions"><button id="invite" hidden>邀请好友</button><button id="ready" class="primary" hidden>准备</button><button id="start" class="primary" hidden>开始游戏</button><button id="retry" hidden>重试直连</button></div>
+</main>
+<main id="game" hidden>
+  <header class="hud"><button class="back" id="exit" aria-label="返回">‹ 返回</button><div id="turn" class="turn"></div><div id="groups"></div></header>
+  <div id="tableArea"><label class="fine-aim" for="fineAim"><span>微调</span><span class="fine-track"><input id="fineAim" type="range" min="-8" max="8" step="0.1" value="0" aria-label="微调球杆方向" aria-valuetext="居中" disabled></span></label><canvas id="table" aria-label="八球球桌"></canvas>
+    <aside id="adminTools" aria-label="管理员工具" hidden>
+      <button type="button" id="adminTracking" aria-pressed="false">自动追踪</button>
+      <div class="admin-count"><b>全色球数量：<output id="solidCount">0</output></b><div><button type="button" data-group="1" data-delta="1">增加</button><button type="button" data-group="1" data-delta="-1">减少</button></div></div>
+      <div class="admin-count"><b>半色球数量：<output id="stripeCount">0</output></b><div><button type="button" data-group="2" data-delta="1">增加</button><button type="button" data-group="2" data-delta="-1">减少</button></div></div>
+    </aside>
+    <section id="result" class="result" hidden><h2 id="winner"></h2><p id="resultReason"></p><button class="primary" id="again">再来一局</button></section>
+  </div>
+  <footer class="controls"><p id="hint" role="status"></p><div class="shot-controls"><label class="power">力度 <input type="range" id="power" min="5" max="100" value="55" aria-label="击球力度"><output id="powerValue">55%</output></label><button id="adminAssist" type="button" aria-pressed="false" hidden>管理员模式</button><button id="cueSettings" type="button" aria-label="杆法与击球点">杆法</button><button id="hit" class="primary">击球</button><button id="gameRetry" hidden>重连</button></div></footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="friendsDialog"><form id="inviteForm"><h2>邀请好友</h2><label for="friends">选择好友</label><select id="friends" required></select><p id="inviteStatus" role="status"></p><div class="menu-actions"><button type="button" id="closeFriends">关闭</button><button class="primary" id="sendInvite">发送邀请</button></div></form></dialog>
+<dialog id="cueDialog" aria-labelledby="cueTitle">
+  <h2 id="cueTitle">杆法与击球点</h2>
+  <div class="cue-modes" role="group" aria-label="杆法"><button type="button" data-cue="flat">平杆</button><button type="button" data-cue="jump">跳球</button><button type="button" data-cue="masse">扎杆</button></div>
+  <p id="cueHelp"></p>
+  <div class="cue-picker"><button id="cuePad" type="button" aria-label="白球击球点，用方向键微调"><span id="cueDot"></span></button>
+    <div class="cue-presets" role="group" aria-label="击球点预设"><button type="button" data-tip="0,1">高杆</button><button type="button" data-tip="0,-1">低杆</button><button type="button" data-tip="-1,0">左塞</button><button type="button" data-tip="1,0">右塞</button><button type="button" data-tip="0,0">中杆 / 定杆</button></div>
+  </div>
+  <div class="menu-actions"><button type="button" id="cueReset">恢复默认</button><button type="button" class="primary" id="cueDone">完成</button></div>
+</dialog>
+<script>
+window.addEventListener('load', function () {
+  if (!window.billiardsReady) {
+    document.getElementById('startupStatus').hidden = false;
+    document.getElementById('online').disabled = true;
+  }
+});
+</script>
+</body></html>

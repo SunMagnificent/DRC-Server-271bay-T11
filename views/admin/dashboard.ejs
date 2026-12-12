@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><%- include('../partials/head', { admin: true, title: '控制面板 · DRC Manager' }) %></head>
+<body>
+  <%- include('../partials/sidebar', { current: 'dashboard', username }) %>
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1>控制面板</h1>
+    </header>
+
+    <div class="admin-content">
+      <%
+        const metrics = [
+          { name: '注册用户', icon: 'users', value: stats.userCount },
+          { name: '已用密钥', icon: 'key', value: stats.keyUsed, total: stats.keyTotal },
+          { name: '在线设备', icon: 'device', value: stats.mdmOnline, total: stats.mdmTotal },
+          { name: '操作日志', icon: 'log', value: stats.logCount }
+        ];
+        const actions = [
+          { label: '生成密钥', icon: 'key', href: '/admin/keys' },
+          { label: '管理用户', icon: 'users', href: '/admin/users' },
+          { label: '查看设备', icon: 'device', href: '/admin/mdm/' },
+          { label: '发布公告', icon: 'megaphone', href: '/admin/announcements' }
+        ];
+        const offline = Math.max(0, stats.mdmTotal - stats.mdmOnline);
+        const onlineRate = stats.mdmTotal ? Math.round(stats.mdmOnline * 100 / stats.mdmTotal) : 0;
+      %>
+      <dl class="dashboard-metrics">
+        <% for (const metric of metrics) { %>
+        <div class="card dashboard-metric">
+          <dt><%= metric.name %></dt>
+          <dd>
+            <%= metric.value %><% if (metric.total !== undefined) { %><small> / <%= metric.total %></small><% } %>
+            <span class="dashboard-icon <%= metric.icon === 'device' ? 'is-accent' : '' %>" aria-hidden="true"><%- include('../partials/admin-icon', { name: metric.icon }) %></span>
+          </dd>
+        </div>
+        <% } %>
+      </dl>
+
+      <div class="dashboard-grid">
+        <section class="dashboard-section" aria-labelledby="fleet-title">
+          <div class="dashboard-section-header">
+            <h2 id="fleet-title">设备在线情况</h2>
+            <a href="/admin/mdm/" class="dashboard-link">设备列表 <%- include('../partials/admin-icon', { name: 'right' }) %></a>
+          </div>
+          <div class="dashboard-fleet">
+            <% if (stats.mdmTotal) { %>
+            <div class="dashboard-fleet-count"><strong><%= onlineRate %>%</strong> 在线率</div>
+            <progress class="dashboard-meter" aria-label="设备在线率" max="<%= stats.mdmTotal %>" value="<%= stats.mdmOnline %>"><%= onlineRate %>%</progress>
+            <div class="dashboard-legend">
+              <span><i class="dashboard-dot is-online" aria-hidden="true"></i>在线 <b><%= stats.mdmOnline %></b></span>
+              <span><i class="dashboard-dot" aria-hidden="true"></i>离线 <b><%= offline %></b></span>
+            </div>
+            <% } else { %>
+            <p class="dashboard-fleet-count">暂无已登记设备</p>
+            <% } %>
+          </div>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="quick-title">
+          <div class="dashboard-section-header"><h2 id="quick-title">快捷操作</h2></div>
+          <div class="dashboard-actions">
+            <% for (const action of actions) { %>
+            <a class="dashboard-action" href="<%= action.href %>">
+              <span class="dashboard-icon"><%- include('../partials/admin-icon', { name: action.icon }) %></span>
+              <%= action.label %>
+              <%- include('../partials/admin-icon', { name: 'right' }) %>
+            </a>
+            <% } %>
+          </div>
+        </section>
+      </div>
+
+      <section class="dashboard-section" aria-labelledby="activity-title">
+        <div class="dashboard-section-header">
+          <h2 id="activity-title">最近操作</h2>
+          <a href="/admin/logs" class="dashboard-link">查看全部 <%- include('../partials/admin-icon', { name: 'right' }) %></a>
+        </div>
+        <% if (recentLogs.length) { %>
+        <div class="admin-table-scroll" tabindex="0" role="region" aria-labelledby="activity-title">
+          <table class="dashboard-activity">
+            <thead>
+              <tr><th scope="col">操作</th><th scope="col">用户</th><th scope="col">详情</th><th scope="col">时间</th></tr>
+            </thead>
+            <tbody>
+              <% for (const log of recentLogs) {
+                   const time = new Date(log.created_at);
+                   const hasTime = log.created_at && Number.isFinite(time.getTime());
+              %>
+              <tr>
+                <td><span class="badge badge-indigo"><%= log.action %></span></td>
+                <td><%= log.username || '匿名' %></td>
+                <td><%= log.details || '—' %></td>
+                <td><% if (hasTime) { %><time datetime="<%= time.toISOString() %>"><%= time.toLocaleString('zh-CN') %></time><% } else { %>—<% } %></td>
+              </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+        <% } else { %>
+        <p class="dashboard-empty">暂无操作日志</p>
+        <% } %>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

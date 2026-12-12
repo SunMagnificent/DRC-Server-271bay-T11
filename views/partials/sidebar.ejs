@@ -1,0 +1,110 @@
+<button id="sidebar-toggle" class="admin-menu-toggle" type="button" aria-label="打开导航" title="打开导航" aria-controls="sidebar" aria-expanded="false">
+  <%- include('admin-icon', { name: 'menu', size: 20 }) %>
+</button>
+<div id="sidebar-backdrop" class="admin-backdrop" hidden></div>
+
+<aside id="sidebar" class="admin-sidebar" aria-label="后台导航">
+  <a href="/admin/" class="admin-brand">
+    <span class="admin-brand-mark" aria-hidden="true">
+      <%- include('admin-icon', { name: 'brand', size: 20 }) %>
+    </span>
+    <span>DRC Manager</span>
+  </a>
+
+  <nav class="admin-nav" aria-label="后台导航">
+    <div>
+      <div class="admin-nav-label">总览</div>
+      <a href="/admin/" class="nav-item"<% if (current === 'dashboard') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span>控制面板</span>
+      </a>
+    </div>
+
+    <div>
+      <div class="admin-nav-label">用户与授权</div>
+      <a href="/admin/users" class="nav-item"<% if (current === 'users') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span>用户管理</span>
+      </a>
+      <a href="/admin/keys" class="nav-item"<% if (current === 'keys') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+        <span>密钥管理</span>
+      </a>
+      <a href="/admin/announcements" class="nav-item"<% if (current === 'announcements') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+        <span>公告管理</span>
+      </a>
+      <a href="/admin/chat" class="nav-item"<% if (current === 'chat') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        <span>群聊消息</span>
+      </a>
+      <a href="/admin/groups" class="nav-item"<% if (current === 'groups') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span>群管理</span>
+      </a>
+    </div>
+
+    <div>
+      <div class="admin-nav-label">MDM 远程管控</div>
+      <a href="/admin/mdm/" class="nav-item"<% if (current === 'mdm') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <span>设备列表</span>
+      </a>
+      <a href="/admin/mdm/cmd_history" class="nav-item"<% if (current === 'mdm_history') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>命令历史</span>
+      </a>
+      <a href="/admin/mdm/logs" class="nav-item"<% if (current === 'mdm_logs') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span>设备日志</span>
+      </a>
+      <a href="/admin/mdm/local_logs" class="nav-item"<% if (current === 'mdm_local_logs') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 12h14M5 16h10M7 3h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg>
+        <span>用户本地日志</span>
+      </a>
+    </div>
+
+    <div>
+      <div class="admin-nav-label">系统</div>
+      <a href="/admin/branding" class="nav-item"<% if (current === 'branding') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v8m-4-4h8"/></svg>
+        <span>品牌图标</span>
+      </a>
+      <a href="/admin/playground/questions" class="nav-item"<% if (current === 'playground') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4M7 4h10a2 2 0 012 2v7a7 7 0 01-14 0V6a2 2 0 012-2zM9 8h.01M15 8h.01"/></svg>
+        <span>游乐场题库</span>
+      </a>
+      <a href="/admin/playground/doudizhu-qb" class="nav-item"<% if (current === 'doudizhu-qb') { %> aria-current="page"<% } %>>
+        <span class="nav-icon" aria-hidden="true">♠</span><span>斗地主 QB</span>
+      </a>
+      <a href="/admin/logs" class="nav-item"<% if (current === 'logs') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span>操作日志</span>
+      </a>
+      <a href="/admin/password" class="nav-item"<% if (current === 'password') { %> aria-current="page"<% } %>>
+        <svg class="nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <span>修改密码</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="admin-account">
+    <span class="admin-account-avatar" aria-hidden="true"><%= (username || 'A').charAt(0).toUpperCase() %></span>
+    <div class="admin-account-name">
+      <strong><%= username %></strong>
+      <small>管理员</small>
+    </div>
+    <a href="/admin/logout" class="admin-logout" aria-label="退出登录" title="退出登录">
+      <%- include('admin-icon', { name: 'logout', size: 18 }) %>
+    </a>
+  </div>
+</aside>
+<script>
+  (function () {
+    var b = (location.protocol === 'file:') ? '' : '/';
+    var s = document.createElement('script');
+    s.src = b + 'static/admin-nav.js';
+    s.defer = true;
+    document.body.appendChild(s);
+  })();
+</script>

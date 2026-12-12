@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <%- include('partials/head', { title: 'DRC Manager · 设备授权平台' }) %>
+  <link rel="stylesheet" href="/static/landing.css">
+</head>
+<body id="top" class="public-page landing-page">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="brand-lockup" aria-label="DRC Manager 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 19 6v5.6c0 4.7-2.9 7.5-7 9.4-4.1-1.9-7-4.7-7-9.4V6l7-3Z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="m9.2 12 1.8 1.8 3.9-4"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">DRC Manager</span>
+          <span class="brand-caption">设备授权平台</span>
+        </span>
+      </a>
+
+      <nav class="public-nav" aria-label="主要导航">
+        <a href="#capabilities" class="public-nav-link">平台能力</a>
+        <a href="#trust" class="public-nav-link">安全说明</a>
+        <a href="/register" class="nav-cta">创建账户 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <aside class="hero-rail" aria-label="页面章节">
+          <a class="hero-rail-item is-active" href="#top"><span>01</span><b>首页</b></a>
+          <a class="hero-rail-item" href="#capabilities"><span>02</span><b>能力</b></a>
+          <a class="hero-rail-item" href="#trust"><span>03</span><b>信任</b></a>
+          <i class="hero-rail-line" aria-hidden="true"></i>
+        </aside>
+
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> DRC 4.0 · DEVICE AUTHORITY</div>
+          <h1>让每一次连接，<br><em>都有清晰边界。</em></h1>
+          <p class="hero-lede">面向授权用户的设备管理与激活服务。把复杂的状态收拢成一眼能懂的界面，让每一次使用都稳定、透明、可追溯。</p>
+          <div class="hero-actions">
+            <a href="/register" class="hero-primary">立即创建账户 <span aria-hidden="true">→</span></a>
+            <a href="#capabilities" class="hero-secondary">探索平台能力 <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note"><span class="note-pulse"></span> 授权范围清晰 · 状态实时同步</div>
+        </div>
+
+        <div class="hero-visual" aria-label="设备授权状态概览">
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-art-glow"></div>
+            <svg class="hero-art-svg" viewBox="0 0 560 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="artStroke" x1="78" y1="54" x2="472" y2="496" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#B9D6FF" stop-opacity=".9"/>
+                  <stop offset=".48" stop-color="#738BFF" stop-opacity=".62"/>
+                  <stop offset="1" stop-color="#57E5E1" stop-opacity=".18"/>
+                </linearGradient>
+                <linearGradient id="artFill" x1="148" y1="88" x2="418" y2="488" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#92A7FF" stop-opacity=".26"/>
+                  <stop offset="1" stop-color="#1B3E74" stop-opacity=".06"/>
+                </linearGradient>
+                <filter id="artBlur"><feGaussianBlur stdDeviation="18"/></filter>
+              </defs>
+              <circle cx="285" cy="275" r="184" stroke="url(#artStroke)" stroke-opacity=".22"/>
+              <circle cx="285" cy="275" r="132" stroke="url(#artStroke)" stroke-opacity=".27" stroke-dasharray="2 12"/>
+              <ellipse cx="285" cy="276" rx="220" ry="88" transform="rotate(-30 285 276)" stroke="url(#artStroke)" stroke-opacity=".32"/>
+              <ellipse cx="285" cy="276" rx="220" ry="88" transform="rotate(38 285 276)" stroke="url(#artStroke)" stroke-opacity=".2"/>
+              <path d="M159 398C204 340 218 208 281 133C320 87 369 102 395 153C420 203 400 280 429 339C446 373 460 402 438 433C403 482 327 473 274 448C225 425 183 430 159 398Z" fill="url(#artFill)" stroke="url(#artStroke)" stroke-width="1.4"/>
+              <path d="M224 387C237 340 231 291 255 238C274 196 304 173 329 186C353 199 359 240 344 278C331 312 337 357 357 391C327 417 261 421 224 387Z" fill="#0A1E42" fill-opacity=".54" stroke="#BFD5FF" stroke-opacity=".44"/>
+              <path d="M258 233C274 219 305 219 320 233V353C304 369 273 369 258 353V233Z" fill="#122E5C" stroke="#A9C6FF" stroke-opacity=".48"/>
+              <path d="M276 251H302M276 264H313M276 277H296" stroke="#CBE0FF" stroke-opacity=".72" stroke-linecap="round"/>
+              <circle cx="389" cy="153" r="6" fill="#76E7D4"/><circle cx="389" cy="153" r="17" stroke="#76E7D4" stroke-opacity=".24"/>
+              <circle cx="156" cy="399" r="5" fill="#99A8FF"/><circle cx="156" cy="399" r="14" stroke="#99A8FF" stroke-opacity=".22"/>
+              <circle cx="438" cy="433" r="4" fill="#C7D9FF"/>
+              <circle cx="285" cy="275" r="74" fill="#75C9FF" fill-opacity=".12" filter="url(#artBlur)"/>
+            </svg>
+            <div class="art-caption"><span>AUTHORITY FIELD</span><b>24 DEVICES / SECURE</b></div>
+          </div>
+
+          <div class="hero-quote"><span class="quote-mark">“</span><p>每一次授权，都应该被看见；每一个状态，都应该有来处。</p><small>DRC / DEVICE AUTHORITY</small></div>
+          <div class="visual-window">
+            <div class="visual-window-top">
+              <div class="window-label"><span class="window-signal"></span> CONTROL SURFACE</div>
+              <span class="window-time">LIVE / 09:41</span>
+            </div>
+            <div class="visual-heading">
+              <span>设备授权状态</span>
+              <strong>稳定运行</strong>
+            </div>
+            <div class="visual-status-row">
+              <div class="status-ring"><span>86</span><small>%</small></div>
+              <div class="status-summary"><span>本月授权健康度</span><strong>状态良好</strong><small>最近同步 · 刚刚</small></div>
+            </div>
+            <div class="visual-chart" aria-hidden="true">
+              <span style="--bar: 38%"></span><span style="--bar: 54%"></span><span style="--bar: 47%"></span><span style="--bar: 72%"></span><span style="--bar: 62%"></span><span style="--bar: 84%"></span><span style="--bar: 68%"></span><span style="--bar: 91%"></span><span style="--bar: 78%"></span><span style="--bar: 96%"></span><span style="--bar: 88%"></span><span style="--bar: 100%"></span>
+            </div>
+            <div class="visual-metrics">
+              <div><span>已授权设备</span><strong>24</strong></div>
+              <div><span>在线同步</span><strong>99.8%</strong></div>
+              <div><span>密钥有效</span><strong>12 天</strong></div>
+            </div>
+          </div>
+          <div class="floating-chip chip-top"><span class="chip-icon">⌁</span><span><b>同步完成</b><small>所有变更已记录</small></span></div>
+          <div class="floating-chip chip-bottom"><span class="chip-icon chip-icon-green">✓</span><span><b>权限清晰</b><small>按授权范围执行</small></span></div>
+        </div>
+      </div>
+
+      <div class="hero-deck section-shell" aria-label="快速了解">
+        <a href="#capabilities" class="hero-deck-card hero-deck-card-primary"><span class="deck-index">01</span><span class="deck-copy"><b>平台能力</b><small>从激活到授权，一条清晰路径</small></span><span class="deck-arrow">↗</span></a>
+        <a href="#trust" class="hero-deck-card"><span class="deck-index">02</span><span class="deck-copy"><b>关于授权</b><small>看懂状态，也看懂边界</small></span><span class="deck-arrow">↗</span></a>
+        <a href="/register" class="hero-deck-card"><span class="deck-index">03</span><span class="deck-copy"><b>开始使用</b><small>输入密钥，创建你的账户</small></span><span class="deck-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section id="capabilities" class="capability-section section-shell">
+      <div class="section-kicker">PLATFORM CAPABILITIES</div>
+      <div class="section-heading-row">
+        <h2>把复杂的设备管理，<br><span>变成一眼能懂的状态。</span></h2>
+        <p>从账户激活到设备授权，每一步都围绕可见性与可控性设计。</p>
+      </div>
+      <div class="capability-grid">
+        <article class="capability-card capability-card-featured">
+          <div class="capability-number">01</div>
+          <div class="capability-icon icon-violet">↗</div>
+          <h3>设备授权</h3>
+          <p>查看设备状态与授权范围，确保每一次连接都有明确依据。</p>
+          <span class="card-line"></span>
+        </article>
+        <article class="capability-card">
+          <div class="capability-number">02</div>
+          <div class="capability-icon icon-blue">⌁</div>
+          <h3>密钥激活</h3>
+          <p>使用专属激活密钥开通账户，期限与续期信息清楚可查。</p>
+          <span class="card-line"></span>
+        </article>
+        <article class="capability-card">
+          <div class="capability-number">03</div>
+          <div class="capability-icon icon-cyan">✓</div>
+          <h3>安全留痕</h3>
+          <p>关键状态与操作被记录，帮助你持续了解设备是否正常。</p>
+          <span class="card-line"></span>
+        </article>
+      </div>
+    </section>
+
+    <section id="trust" class="trust-section section-shell">
+      <div class="trust-panel">
+        <div>
+          <div class="section-kicker">A CLEARER CONTROL MODEL</div>
+          <h2>你看到的每个状态，<br><span>都应该有来处。</span></h2>
+        </div>
+        <div class="trust-points">
+          <div><span>01</span><p>账户与密钥分离管理</p></div>
+          <div><span>02</span><p>设备授权范围明确可查</p></div>
+          <div><span>03</span><p>异常状态及时提示</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-shell footer-inner">
+      <span>DRC Manager · Device Authority</span>
+      <span>© 2026 DRC 工作室</span>
+    </div>
+  </footer>
+</body>
+</html>

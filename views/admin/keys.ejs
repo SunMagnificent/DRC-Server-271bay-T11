@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><%- include('../partials/head', { admin: true, title: '密钥管理 · DRC Manager' }) %></head>
+<body>
+  <%- include('../partials/sidebar', { current: 'keys', username }) %>
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 class="text-lg font-semibold text-slate-800">密钥管理</h1>
+      <div class="flex gap-2">
+        <select id="filter" onchange="location.href='/admin/keys?filter='+this.value" class="input" style="width:140px">
+          <option value="all" <%= filter==='all'?'selected':'' %>>全部</option>
+          <option value="unused" <%= filter==='unused'?'selected':'' %>>未使用</option>
+          <option value="used" <%= filter==='used'?'selected':'' %>>已使用</option>
+          <option value="expired" <%= filter==='expired'?'selected':'' %>>已过期</option>
+          <option value="disabled" <%= filter==='disabled'?'selected':'' %>>已禁用</option>
+        </select>
+        <button type="button" id="btn-gen-key" class="btn-primary">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          批量生成
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <!-- 统计 -->
+      <div class="admin-key-stats grid grid-cols-5 gap-4 mb-6">
+        <div class="card p-4"><div class="text-xs text-slate-400 mb-1">总密钥</div><div class="text-2xl font-bold text-slate-800"><%= stats.total %></div></div>
+        <div class="card p-4"><div class="text-xs text-slate-400 mb-1">未使用</div><div class="text-2xl font-bold text-indigo-600"><%= stats.unused %></div></div>
+        <div class="card p-4"><div class="text-xs text-slate-400 mb-1">已使用</div><div class="text-2xl font-bold text-emerald-600"><%= stats.used %></div></div>
+        <div class="card p-4"><div class="text-xs text-slate-400 mb-1">已过期</div><div class="text-2xl font-bold text-rose-500"><%= stats.expired %></div></div>
+        <div class="card p-4"><div class="text-xs text-slate-400 mb-1">已禁用</div><div class="text-2xl font-bold text-slate-500"><%= stats.disabled %></div></div>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+          <h2 class="text-base font-semibold text-slate-800">密钥列表</h2>
+          <div class="text-sm text-slate-500">显示最近 500 条</div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-slate-100 text-slate-500 text-xs uppercase tracking-wider">
+                <th class="px-5 py-3 text-left font-medium">密钥</th>
+                <th class="px-5 py-3 text-left font-medium">类型</th>
+                <th class="px-5 py-3 text-left font-medium">到期时间</th>
+                <th class="px-5 py-3 text-left font-medium">状态</th>
+                <th class="px-5 py-3 text-left font-medium">使用者</th>
+                <th class="px-5 py-3 text-left font-medium">激活时间</th>
+                <th class="px-5 py-3 text-left font-medium">创建时间</th>
+                <th class="px-5 py-3 text-center font-medium">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% keys.forEach(k => { %>
+              <% const isExpired = new Date(k.expire_date) < new Date(); %>
+              <% const isDisabled = k.disabled == 1; %>
+              <tr class="border-b border-slate-50 hover:bg-slate-50/50">
+                <td class="px-5 py-3">
+                  <code class="text-xs font-mono text-slate-700 bg-slate-100 px-2 py-1 rounded cursor-pointer" data-copy="<%= k.key_code %>"><%= k.key_code %></code>
+                </td>
+                <td class="px-5 py-3">
+                  <% if (k.key_type === 'renewal') { %>
+                    <span class="badge badge-amber">账号续费</span>
+                  <% } else { %>
+                    <span class="badge badge-indigo">账号激活</span>
+                  <% } %>
+                </td>
+                <td class="px-5 py-3 text-slate-500"><%= new Date(k.expire_date).toLocaleDateString('zh-CN') %></td>
+                <td class="px-5 py-3">
+                  <% if (isDisabled) { %>
+                    <span class="badge badge-slate">已禁用</span>
+                  <% } else if (k.is_used) { %>
+                    <% if (isExpired) { %><span class="badge badge-red">已过期</span><% } else { %><span class="badge badge-slate">已使用</span><% } %>
+                  <% } else { %>
+                    <% if (isExpired) { %><span class="badge badge-red">已作废</span><% } else { %><span class="badge badge-green">可用</span><% } %>
+                  <% } %>
+                </td>
+                <td class="px-5 py-3 text-slate-500"><%= k.username || '-' %></td>
+                <td class="px-5 py-3 text-slate-500"><%= k.used_at ? new Date(k.used_at).toLocaleString('zh-CN') : '-' %></td>
+                <td class="px-5 py-3 text-slate-500"><%= new Date(k.created_at).toLocaleString('zh-CN') %></td>
+                <td class="px-5 py-3 text-center whitespace-nowrap">
+                  <div class="flex items-center justify-center gap-1">
+                    <% if (isDisabled) { %>
+                      <button data-enable="<%= k.id %>" class="text-xs text-emerald-600 hover:text-emerald-800 px-2 py-1">启用</button>
+                    <% } else { %>
+                      <button data-disable="<%= k.id %>" class="text-xs text-rose-600 hover:text-rose-800 px-2 py-1">禁用</button>
+                    <% } %>
+                    <button data-expiry="<%= k.id %>" data-expiry-date="<%= new Date(k.expire_date).toISOString().split('T')[0] %>" class="text-xs text-indigo-600 hover:text-indigo-800 px-2 py-1">修改时限</button>
+                  </div>
+                </td>
+              </tr>
+              <% }); %>
+              <% if (keys.length === 0) { %>
+              <tr><td colspan="8" class="text-center py-12 text-slate-400">当前筛选下无密钥</td></tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 生成密钥 Modal -->
+  <div id="gen-modal" class="admin-modal-wrap fixed inset-0 bg-black/40 backdrop-blur-sm z-40 hidden items-center justify-center p-4" >
+    <div class="card w-full max-w-lg p-6 admin-modal-panel">
+      <h3 class="text-lg font-semibold text-slate-800 mb-4">批量生成密钥</h3>
+      <form id="gen-form" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">数量</label>
+            <input type="number" name="count" value="1" min="1" max="100" required class="input">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">有效天数</label>
+            <input type="number" name="daysValid" value="30" min="1" max="3650" required class="input">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">卡密类型</label>
+            <select name="keyType" required class="input">
+              <option value="activation">账号激活</option>
+              <option value="renewal">账号续费</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">自定义前缀</label>
+            <input type="text" name="prefix" maxlength="16" pattern="[A-Za-z0-9-]{0,16}" placeholder="例如 VIP-" class="input">
+          </div>
+        </div>
+        <div class="flex gap-2 justify-end pt-2">
+          <button type="button" data-dismiss="gen" class="btn-ghost">取消</button>
+          <button type="submit" class="btn-primary">生成</button>
+        </div>
+      </form>
+      <div id="gen-result" class="mt-4 hidden">
+        <div class="text-sm font-medium text-slate-700 mb-2">生成结果（点击复制）：</div>
+        <div id="gen-keys" class="space-y-1 max-h-60 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 修改时限 Modal -->
+  <div id="expiry-modal" class="admin-modal-wrap fixed inset-0 bg-black/40 backdrop-blur-sm z-40 hidden items-center justify-center p-4" >
+    <div class="card w-full max-w-sm p-6 admin-modal-panel">
+      <h3 class="text-lg font-semibold text-slate-800 mb-4">修改密钥时限</h3>
+      <form id="expiry-form" class="space-y-3">
+        <input type="hidden" name="keyId" id="expiry-key-id">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">新的到期日期</label>
+          <input type="date" name="newExpireDate" id="expiry-date" required class="input">
+        </div>
+        <div class="flex gap-2 justify-end pt-2">
+          <button type="button" data-dismiss="expiry" class="btn-ghost">取消</button>
+          <button type="submit" class="btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <%- include('../partials/toast') %>
+  
+  <script>
+    // ── 生成 ──
+    function openGenModal() { const m=document.getElementById('gen-modal'); m.classList.remove('hidden'); m.classList.add('flex'); m.style.display='flex'; }
+    function closeGenModal() { const m=document.getElementById('gen-modal'); m.classList.add('hidden'); m.classList.remove('flex'); m.style.display=''; document.getElementById('gen-result').classList.add('hidden'); setTimeout(()=>location.reload(), 100); }
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => showToast('已复制：' + text, 'success'));
+    }
+    // ── 事件委托绑定（兼容严格 CSP / 内联 onclick 被拦截） ──
+    function bindKeysUi() {
+      var b = document.getElementById('btn-gen-key');
+      if (b && !b.dataset.b) { b.dataset.b = '1'; b.addEventListener('click', openGenModal); }
+      var gm = document.getElementById('gen-modal');
+      if (gm && !gm.dataset.b) { gm.dataset.b = '1'; gm.addEventListener('click', function (e) { if (e.target === gm) closeGenModal(); }); }
+      var em = document.getElementById('expiry-modal');
+      if (em && !em.dataset.b) { em.dataset.b = '1'; em.addEventListener('click', function (e) { if (e.target === em) closeExpiryModal(); }); }
+    }
+    document.addEventListener('DOMContentLoaded', bindKeysUi);
+    if (document.readyState !== 'loading') bindKeysUi();
+
+    // 全局委托：处理动态生成的按钮（启用/禁用/改时限/复制/取消）
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-enable],[data-disable],[data-expiry],[data-copy],[data-dismiss]') : null;
+      if (!t) return;
+      if (t.hasAttribute('data-enable')) return enableKey(t.getAttribute('data-enable'));
+      if (t.hasAttribute('data-disable')) return disableKey(t.getAttribute('data-disable'));
+      if (t.hasAttribute('data-expiry')) return openExpiryModal(t.getAttribute('data-expiry'), t.getAttribute('data-expiry-date'));
+      if (t.hasAttribute('data-copy')) return copyText(t.getAttribute('data-copy'));
+      if (t.getAttribute('data-dismiss') === 'gen') return closeGenModal();
+      if (t.getAttribute('data-dismiss') === 'expiry') return closeExpiryModal();
+    });
+
+    document.getElementById('gen-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      const r = await postJson('/admin/keys/generate', data);
+      if (r.success) {
+        showToast(r.message, 'success');
+        if (r.data && r.data.length) {
+          const box = document.getElementById('gen-result'); box.classList.remove('hidden');
+          const list = document.getElementById('gen-keys');
+          list.innerHTML = r.data.map(k => `<div class="flex items-center justify-between p-2 bg-slate-50 rounded"><code class="text-xs font-mono cursor-pointer" data-copy="${k.key}">${k.key}</code><span class="text-xs text-slate-400">${new Date(k.expireDate).toLocaleDateString('zh-CN')}</span></div>`).join('');
+          const allKeys = r.data.map(k => k.key).join('\n');
+          list.innerHTML += `<button data-copy="${allKeys}" class="w-full btn-ghost mt-2">复制全部</button>`;
+        }
+      } else {
+        showToast(r.message || '生成失败', 'error');
+      }
+    });
+
+    // ── 禁用 ──
+    async function disableKey(keyId) {
+      if (!confirm('确定要禁用此密钥吗？已使用此密钥的用户将无法继续使用。')) return;
+      const r = await postJson('/admin/keys/disable', { keyId });
+      showToast(r.message, r.success ? 'success' : 'error');
+      if (r.success) setTimeout(()=>location.reload(), 500);
+    }
+
+    // ── 启用 ──
+    async function enableKey(keyId) {
+      const r = await postJson('/admin/keys/enable', { keyId });
+      showToast(r.message, r.success ? 'success' : 'error');
+      if (r.success) setTimeout(()=>location.reload(), 500);
+    }
+
+    // ── 修改时限 ──
+    function openExpiryModal(keyId, currentDate) {
+      document.getElementById('expiry-key-id').value = keyId;
+      document.getElementById('expiry-date').value = currentDate;
+      const m = document.getElementById('expiry-modal');
+      m.classList.remove('hidden'); m.classList.add('flex'); m.style.display = 'flex';
+    }
+    function closeExpiryModal() {
+      const m = document.getElementById('expiry-modal');
+      m.classList.add('hidden'); m.classList.remove('flex'); m.style.display = '';
+      setTimeout(()=>location.reload(), 100);
+    }
+    document.getElementById('expiry-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      const r = await postJson('/admin/keys/modify-expiry', data);
+      showToast(r.message, r.success ? 'success' : 'error');
+      if (r.success) closeExpiryModal();
+    });
+  </script>
+</body>
+</html>

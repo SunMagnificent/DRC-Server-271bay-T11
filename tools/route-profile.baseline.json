@@ -1,0 +1,2675 @@
+{
+ "routes": 148,
+ "entries": 444,
+ "identities": [
+  "anon",
+  "user",
+  "admin"
+ ],
+ "profile": {
+  "DELETE /api/groups/:id/members/:username [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "c955e57777ec"
+  },
+  "DELETE /api/groups/:id/members/:username [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "DELETE /api/groups/:id/members/:username [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "c955e57777ec"
+  },
+  "GET / [admin]": {
+   "status": 200,
+   "type": "text/html",
+   "loc": null,
+   "fp": "1e62080dbe51"
+  },
+  "GET / [anon]": {
+   "status": 200,
+   "type": "text/html",
+   "loc": null,
+   "fp": "1e62080dbe51"
+  },
+  "GET / [user]": {
+   "status": 200,
+   "type": "text/html",
+   "loc": null,
+   "fp": "1e62080dbe51"
+  },
+  "GET /admin/ [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/ [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/ [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/announcements [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/announcements [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/announcements [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/branding [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/branding [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/branding [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/chat [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/chat [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/chat [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/chat/poll [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/chat/poll [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/chat/poll [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/groups [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/groups [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/groups [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/keys [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/keys [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/keys [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/login [admin]": {
+   "status": 200,
+   "type": "text/html",
+   "loc": null,
+   "fp": "1e62080dbe51"
+  },
+  "GET /admin/login [anon]": {
+   "status": 200,
+   "type": "text/html",
+   "loc": null,
+   "fp": "1e62080dbe51"
+  },
+  "GET /admin/login [user]": {
+   "status": 200,
+   "type": "text/html",
+   "loc": null,
+   "fp": "1e62080dbe51"
+  },
+  "GET /admin/logout [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/logout [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/logout [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/logs [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/logs [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/logs [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/ [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/ [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/ [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/cmd_history [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/cmd_history [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/cmd_history [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/device/:id [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/device/:id [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/device/:id [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/device/:id/advanced [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/device/:id/advanced [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/device/:id/advanced [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/device/:id/live [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/device/:id/live [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/device/:id/live [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/device/:id/screenshots [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/device/:id/screenshots [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/device/:id/screenshots [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/local_logs [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/local_logs [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/local_logs [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/local_logs/download [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/local_logs/download [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/local_logs/download [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/logs [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/logs [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/logs [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/screenshots/:id/:filename [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/screenshots/:id/:filename [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/mdm/screenshots/:id/:filename [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/password [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/password [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/password [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/playground/doudizhu-qb [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/playground/doudizhu-qb [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/playground/doudizhu-qb [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/playground/questions [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/playground/questions [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/playground/questions [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/users [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/users [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /admin/users [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /api/admin/keys [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b35b9264b97e"
+  },
+  "GET /api/admin/keys [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "GET /api/admin/keys [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "GET /api/admin/logs [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "c41e240143d8"
+  },
+  "GET /api/admin/logs [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "GET /api/admin/logs [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "GET /api/admin/mdm/devices/online [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "383c9c98227e"
+  },
+  "GET /api/admin/mdm/devices/online [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "GET /api/admin/mdm/devices/online [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "GET /api/admin/mdm/logs [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /api/admin/mdm/logs [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /api/admin/mdm/logs [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /api/admin/users [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "8ab148af13e2"
+  },
+  "GET /api/admin/users [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "GET /api/admin/users [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "GET /api/admin/ws-token [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /api/admin/ws-token [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /api/admin/ws-token [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "GET /api/announcement [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "67153b9dfeff"
+  },
+  "GET /api/announcement [anon]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "67153b9dfeff"
+  },
+  "GET /api/announcement [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "67153b9dfeff"
+  },
+  "GET /api/branding [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "412665e45520"
+  },
+  "GET /api/branding [anon]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "412665e45520"
+  },
+  "GET /api/branding [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "412665e45520"
+  },
+  "GET /api/branding/logo [admin]": {
+   "status": 404,
+   "type": "application/json",
+   "loc": null,
+   "fp": "ebb7bf22b114"
+  },
+  "GET /api/branding/logo [anon]": {
+   "status": 404,
+   "type": "application/json",
+   "loc": null,
+   "fp": "ebb7bf22b114"
+  },
+  "GET /api/branding/logo [user]": {
+   "status": 404,
+   "type": "application/json",
+   "loc": null,
+   "fp": "ebb7bf22b114"
+  },
+  "GET /api/chat/audios/:file [admin]": {
+   "status": 404,
+   "type": "",
+   "loc": null,
+   "fp": "e3b0c44298fc"
+  },
+  "GET /api/chat/audios/:file [anon]": {
+   "status": 404,
+   "type": "",
+   "loc": null,
+   "fp": "e3b0c44298fc"
+  },
+  "GET /api/chat/audios/:file [user]": {
+   "status": 404,
+   "type": "",
+   "loc": null,
+   "fp": "e3b0c44298fc"
+  },
+  "GET /api/chat/images/:file [admin]": {
+   "status": 404,
+   "type": "",
+   "loc": null,
+   "fp": "e3b0c44298fc"
+  },
+  "GET /api/chat/images/:file [anon]": {
+   "status": 404,
+   "type": "",
+   "loc": null,
+   "fp": "e3b0c44298fc"
+  },
+  "GET /api/chat/images/:file [user]": {
+   "status": 404,
+   "type": "",
+   "loc": null,
+   "fp": "e3b0c44298fc"
+  },
+  "GET /api/chat/messages [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "ad7d6c6a820a"
+  },
+  "GET /api/chat/messages [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/chat/messages [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "ad7d6c6a820a"
+  },
+  "GET /api/chat/private/messages [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "cc3cc30a50e6"
+  },
+  "GET /api/chat/private/messages [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/chat/private/messages [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "cc3cc30a50e6"
+  },
+  "GET /api/chat/unread-group [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "e9d31af4f5b6"
+  },
+  "GET /api/chat/unread-group [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/chat/unread-group [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "e9d31af4f5b6"
+  },
+  "GET /api/chat/users [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "53071fdaec9e"
+  },
+  "GET /api/chat/users [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/chat/users [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "53071fdaec9e"
+  },
+  "GET /api/check-permission/:username/:permission [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b1738e93cc9d"
+  },
+  "GET /api/check-permission/:username/:permission [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/check-permission/:username/:permission [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b1738e93cc9d"
+  },
+  "GET /api/conversations [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "6251ed590ceb"
+  },
+  "GET /api/conversations [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/conversations [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "6251ed590ceb"
+  },
+  "GET /api/friends/list [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b35b9264b97e"
+  },
+  "GET /api/friends/list [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/friends/list [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b35b9264b97e"
+  },
+  "GET /api/friends/requests [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b35b9264b97e"
+  },
+  "GET /api/friends/requests [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/friends/requests [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b35b9264b97e"
+  },
+  "GET /api/groups [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "81ddf8178aa4"
+  },
+  "GET /api/groups [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/groups [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "81ddf8178aa4"
+  },
+  "GET /api/groups/:id/members [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "3c2dac50ba76"
+  },
+  "GET /api/groups/:id/members [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/groups/:id/members [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "3c2dac50ba76"
+  },
+  "GET /api/groups/all [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "81ddf8178aa4"
+  },
+  "GET /api/groups/all [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/groups/all [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "81ddf8178aa4"
+  },
+  "GET /api/mdm/commands [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "5eec7524f7ad"
+  },
+  "GET /api/mdm/commands [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/mdm/commands [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "5eec7524f7ad"
+  },
+  "GET /api/mdm/commands/result/:cmdId [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b84d1424a452"
+  },
+  "GET /api/mdm/commands/result/:cmdId [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "GET /api/mdm/commands/result/:cmdId [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "GET /api/mdm/devices/online [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "GET /api/mdm/devices/online [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "GET /api/mdm/devices/online [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "GET /api/me [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4a5daca6915b"
+  },
+  "GET /api/me [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/me [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b3437a0b61be"
+  },
+  "GET /api/playground/admin-entry/access [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/admin-entry/access [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/admin-entry/access [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/doudizhu/ranking [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/doudizhu/ranking [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/doudizhu/ranking [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/doudizhu/rooms/:room/rounds/:id [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/doudizhu/rooms/:room/rounds/:id [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/doudizhu/rooms/:room/rounds/:id [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/friends [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/friends [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/friends [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/invites/pending [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b548c7655cfe"
+  },
+  "GET /api/playground/invites/pending [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/playground/invites/pending [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b548c7655cfe"
+  },
+  "GET /api/playground/leaderboard [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/leaderboard [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/leaderboard [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/me [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/me [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/me [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/online [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/online [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/online [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/rooms/:roomId/type [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/rooms/:roomId/type [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/rooms/:roomId/type [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/tang-wang/rooms/:roomId [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/tang-wang/rooms/:roomId [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/tang-wang/rooms/:roomId [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/tang-wang/rooms/:roomId/questions [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/tang-wang/rooms/:roomId/questions [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/tang-wang/rooms/:roomId/questions [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/tang-wang/rooms/:roomId/result [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/tang-wang/rooms/:roomId/result [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/tang-wang/rooms/:roomId/result [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "GET /api/playground/version [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "329ed01296cd"
+  },
+  "GET /api/playground/version [anon]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "329ed01296cd"
+  },
+  "GET /api/playground/version [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "329ed01296cd"
+  },
+  "GET /api/user/key-status [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "fc7ce1a36fcb"
+  },
+  "GET /api/user/key-status [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "GET /api/user/key-status [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "fc7ce1a36fcb"
+  },
+  "GET /mdm/ [admin]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/",
+   "fp": "050fcb01cef4"
+  },
+  "GET /mdm/ [anon]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/",
+   "fp": "050fcb01cef4"
+  },
+  "GET /mdm/ [user]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/",
+   "fp": "050fcb01cef4"
+  },
+  "GET /mdm/cmd_history [admin]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/cmd_history",
+   "fp": "e0b82c23a2bb"
+  },
+  "GET /mdm/cmd_history [anon]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/cmd_history",
+   "fp": "e0b82c23a2bb"
+  },
+  "GET /mdm/cmd_history [user]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/cmd_history",
+   "fp": "e0b82c23a2bb"
+  },
+  "GET /mdm/device/:id [admin]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/device/1",
+   "fp": "35ce9aa531f4"
+  },
+  "GET /mdm/device/:id [anon]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/device/1",
+   "fp": "35ce9aa531f4"
+  },
+  "GET /mdm/device/:id [user]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/device/1",
+   "fp": "35ce9aa531f4"
+  },
+  "GET /mdm/device/:id/advanced [admin]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/device/1/advanced",
+   "fp": "2d674b59f78a"
+  },
+  "GET /mdm/device/:id/advanced [anon]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/device/1/advanced",
+   "fp": "2d674b59f78a"
+  },
+  "GET /mdm/device/:id/advanced [user]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/device/1/advanced",
+   "fp": "2d674b59f78a"
+  },
+  "GET /mdm/device/:id/screenshots [admin]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/device/1/screenshots",
+   "fp": "2f8dbff11417"
+  },
+  "GET /mdm/device/:id/screenshots [anon]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/device/1/screenshots",
+   "fp": "2f8dbff11417"
+  },
+  "GET /mdm/device/:id/screenshots [user]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/mdm/device/1/screenshots",
+   "fp": "2f8dbff11417"
+  },
+  "GET /mdm/login [admin]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "3c0375ad0351"
+  },
+  "GET /mdm/login [anon]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "3c0375ad0351"
+  },
+  "GET /mdm/login [user]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "3c0375ad0351"
+  },
+  "GET /mdm/logout [admin]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/logout",
+   "fp": "9bcd07b21b59"
+  },
+  "GET /mdm/logout [anon]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/logout",
+   "fp": "9bcd07b21b59"
+  },
+  "GET /mdm/logout [user]": {
+   "status": 301,
+   "type": "text/plain",
+   "loc": "/admin/logout",
+   "fp": "9bcd07b21b59"
+  },
+  "GET /register [admin]": {
+   "status": 200,
+   "type": "text/html",
+   "loc": null,
+   "fp": "1e62080dbe51"
+  },
+  "GET /register [anon]": {
+   "status": 200,
+   "type": "text/html",
+   "loc": null,
+   "fp": "1e62080dbe51"
+  },
+  "GET /register [user]": {
+   "status": 200,
+   "type": "text/html",
+   "loc": null,
+   "fp": "1e62080dbe51"
+  },
+  "PATCH /api/groups/:id [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "8e96d8a57241"
+  },
+  "PATCH /api/groups/:id [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "PATCH /api/groups/:id [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "8e96d8a57241"
+  },
+  "PATCH /api/groups/:id/members/:username [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "8e96d8a57241"
+  },
+  "PATCH /api/groups/:id/members/:username [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "PATCH /api/groups/:id/members/:username [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "8e96d8a57241"
+  },
+  "POST /admin/announcements/delete [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/announcements/delete [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/announcements/delete [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/announcements/publish [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/announcements/publish [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/announcements/publish [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/branding [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/branding [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/branding [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/branding/reset [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/branding/reset [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/branding/reset [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/chat/send [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/chat/send [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/chat/send [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/keys/disable [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/keys/disable [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/keys/disable [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/keys/enable [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/keys/enable [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/keys/enable [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/keys/generate [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/keys/generate [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/keys/generate [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/keys/modify-expiry [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/keys/modify-expiry [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/keys/modify-expiry [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/login [admin]": {
+   "status": 200,
+   "type": "text/html",
+   "loc": null,
+   "fp": "1e62080dbe51"
+  },
+  "POST /admin/login [anon]": {
+   "status": 200,
+   "type": "text/html",
+   "loc": null,
+   "fp": "1e62080dbe51"
+  },
+  "POST /admin/login [user]": {
+   "status": 200,
+   "type": "text/html",
+   "loc": null,
+   "fp": "1e62080dbe51"
+  },
+  "POST /admin/password/change [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/password/change [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/password/change [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/playground/doudizhu-qb [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/playground/doudizhu-qb [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/playground/doudizhu-qb [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/playground/questions/import [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/playground/questions/import [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/playground/questions/import [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/username/change [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/username/change [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/username/change [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/users/create [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/users/create [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/users/create [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/users/grant-max [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/users/grant-max [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/users/grant-max [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/users/revoke-max [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/users/revoke-max [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/users/revoke-max [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/users/toggle-active [admin]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/users/toggle-active [anon]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /admin/users/toggle-active [user]": {
+   "status": 302,
+   "type": "text/plain",
+   "loc": "/admin/login",
+   "fp": "c8a809d6c2c7"
+  },
+  "POST /api/admin/announce [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "af66b8bcdbf2"
+  },
+  "POST /api/admin/announce [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/admin/announce [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/admin/change-password [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "eb0382f4fb4c"
+  },
+  "POST /api/admin/change-password [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/admin/change-password [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/admin/change-username [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "eb0382f4fb4c"
+  },
+  "POST /api/admin/change-username [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/admin/change-username [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/admin/generate-keys [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "ed7348082bcd"
+  },
+  "POST /api/admin/generate-keys [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/admin/generate-keys [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/admin/grant-permission [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "59ec11d754f1"
+  },
+  "POST /api/admin/grant-permission [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/admin/grant-permission [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/admin/login [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "bfc5127efd0f"
+  },
+  "POST /api/admin/login [anon]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "bfc5127efd0f"
+  },
+  "POST /api/admin/login [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "bfc5127efd0f"
+  },
+  "POST /api/admin/revoke-permission [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "a375246ee117"
+  },
+  "POST /api/admin/revoke-permission [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/admin/revoke-permission [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/admin/toggle-user-active [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "f2b96732b050"
+  },
+  "POST /api/admin/toggle-user-active [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/admin/toggle-user-active [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "66f7e414e432"
+  },
+  "POST /api/chat/audio [admin]": {
+   "status": 415,
+   "type": "application/json",
+   "loc": null,
+   "fp": "8e2c5288b54c"
+  },
+  "POST /api/chat/audio [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/chat/audio [user]": {
+   "status": 415,
+   "type": "application/json",
+   "loc": null,
+   "fp": "8e2c5288b54c"
+  },
+  "POST /api/chat/image [admin]": {
+   "status": 415,
+   "type": "application/json",
+   "loc": null,
+   "fp": "81111c292f28"
+  },
+  "POST /api/chat/image [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/chat/image [user]": {
+   "status": 415,
+   "type": "application/json",
+   "loc": null,
+   "fp": "81111c292f28"
+  },
+  "POST /api/chat/mark-read [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "cc3cc30a50e6"
+  },
+  "POST /api/chat/mark-read [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/chat/mark-read [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "cc3cc30a50e6"
+  },
+  "POST /api/chat/message-delete [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "cc3cc30a50e6"
+  },
+  "POST /api/chat/message-delete [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/chat/message-delete [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "cc3cc30a50e6"
+  },
+  "POST /api/chat/private/mark-read [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "ae99e96dec2e"
+  },
+  "POST /api/chat/private/mark-read [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/chat/private/mark-read [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "ae99e96dec2e"
+  },
+  "POST /api/chat/private/message-delete [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "cc3cc30a50e6"
+  },
+  "POST /api/chat/private/message-delete [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/chat/private/message-delete [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "cc3cc30a50e6"
+  },
+  "POST /api/chat/private/send [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "83652d158796"
+  },
+  "POST /api/chat/private/send [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/chat/private/send [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "83652d158796"
+  },
+  "POST /api/chat/send [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b7d77972ccdc"
+  },
+  "POST /api/chat/send [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/chat/send [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b7d77972ccdc"
+  },
+  "POST /api/friends/request [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b16382b30550"
+  },
+  "POST /api/friends/request [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/friends/request [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b16382b30550"
+  },
+  "POST /api/friends/respond [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "ab0d6e4c239a"
+  },
+  "POST /api/friends/respond [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/friends/respond [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "ab0d6e4c239a"
+  },
+  "POST /api/groups [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "e719f46654e5"
+  },
+  "POST /api/groups [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/groups [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "e719f46654e5"
+  },
+  "POST /api/groups/:id/join [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "c955e57777ec"
+  },
+  "POST /api/groups/:id/join [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/groups/:id/join [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "c955e57777ec"
+  },
+  "POST /api/groups/:id/leave [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "c955e57777ec"
+  },
+  "POST /api/groups/:id/leave [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/groups/:id/leave [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "c955e57777ec"
+  },
+  "POST /api/groups/:id/members [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "c955e57777ec"
+  },
+  "POST /api/groups/:id/members [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/groups/:id/members [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "c955e57777ec"
+  },
+  "POST /api/login [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "bfc5127efd0f"
+  },
+  "POST /api/login [anon]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "bfc5127efd0f"
+  },
+  "POST /api/login [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "bfc5127efd0f"
+  },
+  "POST /api/mdm/commands/clear [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/commands/clear [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/commands/clear [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/commands/report [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "06e5f7e2d702"
+  },
+  "POST /api/mdm/commands/report [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/mdm/commands/report [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "06e5f7e2d702"
+  },
+  "POST /api/mdm/commands/send [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "a653b6664226"
+  },
+  "POST /api/mdm/commands/send [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/commands/send [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/device/:id/delete [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/device/:id/delete [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/device/:id/delete [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/devices/apps [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "06e5f7e2d702"
+  },
+  "POST /api/mdm/devices/apps [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/mdm/devices/apps [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "06e5f7e2d702"
+  },
+  "POST /api/mdm/devices/clear [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/devices/clear [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/devices/clear [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/devices/heartbeat [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "06e5f7e2d702"
+  },
+  "POST /api/mdm/devices/heartbeat [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/mdm/devices/heartbeat [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "06e5f7e2d702"
+  },
+  "POST /api/mdm/devices/report [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "5eec7524f7ad"
+  },
+  "POST /api/mdm/devices/report [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/mdm/devices/report [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "5eec7524f7ad"
+  },
+  "POST /api/mdm/devices/userinfo [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "06e5f7e2d702"
+  },
+  "POST /api/mdm/devices/userinfo [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/mdm/devices/userinfo [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "06e5f7e2d702"
+  },
+  "POST /api/mdm/events/clear [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/events/clear [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/events/clear [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "02b38b8c4634"
+  },
+  "POST /api/mdm/events/report [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b2ad2859bb1d"
+  },
+  "POST /api/mdm/events/report [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/mdm/events/report [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b2ad2859bb1d"
+  },
+  "POST /api/mdm/local_logs/report [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b2ad2859bb1d"
+  },
+  "POST /api/mdm/local_logs/report [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/mdm/local_logs/report [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "b2ad2859bb1d"
+  },
+  "POST /api/mdm/screenshot/upload [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0c75f3c14c4a"
+  },
+  "POST /api/mdm/screenshot/upload [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/mdm/screenshot/upload [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0c75f3c14c4a"
+  },
+  "POST /api/playground/admin-entry/login [admin]": {
+   "status": 403,
+   "type": "application/json",
+   "loc": null,
+   "fp": "2d098fccb32d"
+  },
+  "POST /api/playground/admin-entry/login [anon]": {
+   "status": 403,
+   "type": "application/json",
+   "loc": null,
+   "fp": "2d098fccb32d"
+  },
+  "POST /api/playground/admin-entry/login [user]": {
+   "status": 403,
+   "type": "application/json",
+   "loc": null,
+   "fp": "2d098fccb32d"
+  },
+  "POST /api/playground/auth/exchange [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "6824145a8e33"
+  },
+  "POST /api/playground/auth/exchange [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "6824145a8e33"
+  },
+  "POST /api/playground/auth/exchange [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "6824145a8e33"
+  },
+  "POST /api/playground/auth/ticket [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "8609a0cf2a3f"
+  },
+  "POST /api/playground/auth/ticket [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/playground/auth/ticket [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "16cbbe01f076"
+  },
+  "POST /api/playground/billiards/rooms [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/billiards/rooms [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/billiards/rooms [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/billiards/rooms/:roomId/join [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/billiards/rooms/:roomId/join [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/billiards/rooms/:roomId/join [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/doudizhu/rooms [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/doudizhu/rooms [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/doudizhu/rooms [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/doudizhu/rooms/:room/join [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/doudizhu/rooms/:room/join [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/doudizhu/rooms/:room/join [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/doudizhu/rooms/:room/rounds/:id [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/doudizhu/rooms/:room/rounds/:id [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/doudizhu/rooms/:room/rounds/:id [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/invites [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/invites [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/invites [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/invites/:id/respond [admin]": {
+   "status": 403,
+   "type": "application/json",
+   "loc": null,
+   "fp": "adaa1edca4c5"
+  },
+  "POST /api/playground/invites/:id/respond [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/playground/invites/:id/respond [user]": {
+   "status": 409,
+   "type": "application/json",
+   "loc": null,
+   "fp": "ea46cf2e57bc"
+  },
+  "POST /api/playground/spear-duel/rooms [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/spear-duel/rooms [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/spear-duel/rooms [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/spear-duel/rooms/:roomId/join [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/spear-duel/rooms/:roomId/join [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/spear-duel/rooms/:roomId/join [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/tang-wang/rooms [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/tang-wang/rooms [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/tang-wang/rooms [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/tang-wang/rooms/:roomId/join [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/tang-wang/rooms/:roomId/join [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/tang-wang/rooms/:roomId/join [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/tang-wang/rooms/:roomId/result [admin]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/tang-wang/rooms/:roomId/result [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/playground/tang-wang/rooms/:roomId/result [user]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4aa231a8523e"
+  },
+  "POST /api/register [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "af61aa9b5b46"
+  },
+  "POST /api/register [anon]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "af61aa9b5b46"
+  },
+  "POST /api/register [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "af61aa9b5b46"
+  },
+  "POST /api/renew-key [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4eb3109bddab"
+  },
+  "POST /api/renew-key [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/renew-key [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "4eb3109bddab"
+  },
+  "POST /api/user/change-password [admin]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "eb0382f4fb4c"
+  },
+  "POST /api/user/change-password [anon]": {
+   "status": 401,
+   "type": "application/json",
+   "loc": null,
+   "fp": "0a9fd0fa0565"
+  },
+  "POST /api/user/change-password [user]": {
+   "status": 200,
+   "type": "application/json",
+   "loc": null,
+   "fp": "eb0382f4fb4c"
+  }
+ }
+}

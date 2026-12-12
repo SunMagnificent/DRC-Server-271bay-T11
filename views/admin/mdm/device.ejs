@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><%- include('../../partials/head', { admin: true, title: (user_info.nick_name || device.device_name || '设备管控') + ' · MDM' }) %></head>
+<body>
+  <%- include('../../partials/sidebar', { current: 'mdm', username }) %>
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="flex items-center gap-3">
+        <a href="/admin/mdm/" class="text-slate-400 hover:text-indigo-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></a>
+        <h1 class="text-lg font-semibold text-slate-800">
+          <span class="badge <%= is_online ? 'badge-green' : 'badge-slate' %>"><%= is_online ? '在线' : '离线' %></span>
+          <%= user_info.nick_name || device.device_name || '未知设备' %>
+        </h1>
+      </div>
+      <div class="admin-header-actions">
+        <span class="text-sm text-slate-500 mr-2">最后在线: <%= last_online %></span>
+        <a href="/admin/mdm/device/<%= device_id %>/advanced" class="btn-ghost">高级功能</a>
+        <a href="/admin/mdm/device/<%= device_id %>/screenshots" class="btn-ghost">截图历史</a>
+        <button data-remove="1" data-confirm="确定删除该设备？" class="btn-danger">删除设备</button>
+      </div>
+    </header>
+
+    <div class="admin-content admin-mdm-columns grid grid-cols-12 gap-5">
+      <!-- 左 -->
+      <div class="admin-mdm-col-a col-span-12 lg:col-span-4 space-y-5">
+        <div class="card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-slate-800">实时屏幕</h3>
+            <div class="flex gap-1.5">
+              <a href="/admin/mdm/device/<%= device_id %>/live" class="px-3 py-1.5 bg-indigo-600 text-white text-xs rounded-lg hover:bg-indigo-700 transition font-medium">实时屏幕</a>
+            </div>
+          </div>
+          <div class="bg-slate-100 rounded-lg overflow-hidden aspect-[3/4] flex items-center justify-center">
+            <% if (screenshot_path) { %>
+            <img src="<%= screenshot_path %>?t=<%= Date.now() %>" alt="设备截图" class="max-w-full max-h-full object-contain" id="screenshotImg">
+            <% } else { %>
+            <div class="text-center text-slate-400 p-6">
+              <svg class="w-12 h-12 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <p class="text-sm">点击"实时屏幕"获取画面</p>
+            </div>
+            <% } %>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="font-semibold text-slate-800 mb-3">快捷控制</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button data-cmd="class_begin" class="quick-btn bg-indigo-50 text-indigo-700 hover:bg-indigo-100">上课模式</button>
+            <button data-cmd="class_over" class="quick-btn bg-emerald-50 text-emerald-700 hover:bg-emerald-100">下课模式</button>
+            <button data-cmd="disable_firewall" class="quick-btn bg-emerald-50 text-emerald-700 hover:bg-emerald-100">开放网络</button>
+            <button data-cmd="enable_firewall" class="quick-btn bg-rose-50 text-rose-700 hover:bg-rose-100">切断网络</button>
+            <button data-cmd="show_test_popup" class="quick-btn bg-violet-50 text-violet-700 hover:bg-violet-100">测试拦截弹窗</button>
+            <button data-popup="open" class="quick-btn bg-amber-50 text-amber-700 hover:bg-amber-100">自定义弹窗</button>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="font-semibold text-slate-800 mb-3">系统操作</h3>
+          <div class="flex flex-wrap gap-2">
+            <button data-cmd="reboot" data-confirm="确定重启设备？" class="btn-warn text-xs">重启</button>
+            <button data-cmd="shutdown" data-confirm="确定关机？" class="btn-danger text-xs">关机</button>
+            <button data-cmd="sync_time" class="btn-ghost text-xs">同步时间</button>
+            <button data-cmd="refresh_userinfo" class="btn-ghost text-xs">刷新信息</button>
+            <button data-cmd="refresh_apps" class="btn-ghost text-xs">刷新应用</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中 -->
+      <div class="admin-mdm-col-b col-span-12 lg:col-span-5 space-y-5">
+        <div class="card p-5">
+          <h3 class="font-semibold text-slate-800 mb-3">设备信息</h3>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div><div class="text-xs text-slate-400 mb-0.5">品牌型号</div><div class="text-slate-700"><%= device.brand || '-' %> <%= device.model || '-' %></div></div>
+            <div><div class="text-xs text-slate-400 mb-0.5">系统版本</div><div class="text-slate-700">Android <%= device.android_version || '-' %></div></div>
+            <div class="col-span-2"><div class="text-xs text-slate-400 mb-0.5">宿主包名</div><div class="text-slate-700 font-mono text-xs"><%= device.host_package || '-' %></div></div>
+            <div class="col-span-2"><div class="text-xs text-slate-400 mb-0.5">当前打开的应用</div>
+              <div class="text-slate-700 flex items-center gap-2 flex-wrap">
+                <span class="<%= device.current_app ? 'font-medium text-indigo-700' : '' %>"><%= device.current_app_name || device.current_app || '未获取' %></span>
+                <% if (device.current_app) { %><span class="font-mono text-xs text-slate-400 break-all"><%= device.current_app %></span><% } %>
+              </div>
+              <% if (current_app_time) { %><div class="text-xs text-slate-400 mt-0.5">更新于 <%= current_app_time %></div><% } %>
+            </div>
+            <div class="col-span-2"><div class="text-xs text-slate-400 mb-0.5">设备 ID</div><div class="text-slate-700 font-mono text-xs break-all"><%= device_id %></div></div>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="font-semibold text-slate-800 mb-3">用户信息</h3>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div><div class="text-xs text-slate-400 mb-0.5">账号</div><div class="text-slate-700"><%= user_info.account || '未获取' %></div></div>
+            <div><div class="text-xs text-slate-400 mb-0.5">姓名</div><div class="text-slate-700"><%= user_info.nick_name || '未获取' %></div></div>
+            <div><div class="text-xs text-slate-400 mb-0.5">班级</div><div class="text-slate-700"><%= user_info.class_name || '未获取' %></div></div>
+            <div><div class="text-xs text-slate-400 mb-0.5">学校</div><div class="text-slate-700"><%= user_info.school_name || '未获取' %></div></div>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-slate-800">已安装应用</h3>
+            <span class="badge badge-slate"><%= apps.length %></span>
+          </div>
+          <div class="max-h-64 overflow-y-auto -mx-2">
+            <% if (apps && apps.length) { %>
+              <% apps.forEach(app => { %>
+              <div class="px-2 py-1.5 hover:bg-slate-50 rounded flex items-center justify-between">
+                <span class="text-sm text-slate-700 truncate"><%= app.app_name || '-' %></span>
+                <span class="text-xs font-mono text-slate-400 truncate ml-2"><%= app.package_name %></span>
+              </div>
+              <% }); %>
+            <% } else { %>
+              <div class="text-center py-6 text-sm text-slate-400">暂无应用数据</div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右 -->
+      <div class="admin-mdm-col-c col-span-12 lg:col-span-3 space-y-5">
+        <div class="card p-5">
+          <h3 class="font-semibold text-slate-800 mb-3">按键控制</h3>
+          <% ['back:返回键','home:Home键','recent:多任务','volume:音量键'].forEach(function(item){ const [k,l] = item.split(':'); %>
+          <div class="flex items-center justify-between py-1.5">
+            <span class="text-sm text-slate-600"><%= l %></span>
+            <div class="flex gap-1"><button data-cmd="enable_<%= k %>" class="text-xs px-2 py-1 bg-emerald-50 text-emerald-600 rounded">开</button><button data-cmd="disable_<%= k %>" class="text-xs px-2 py-1 bg-rose-50 text-rose-600 rounded">关</button></div>
+          </div>
+          <% }); %>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="font-semibold text-slate-800 mb-3">网络控制</h3>
+          <% ['wifi:WiFi','bluetooth:蓝牙','gps:GPS','usb:USB'].forEach(function(item){ const [k,l] = item.split(':'); %>
+          <div class="flex items-center justify-between py-1.5">
+            <span class="text-sm text-slate-600"><%= l %></span>
+            <div class="flex gap-1"><button data-cmd="enable_<%= k %>" class="text-xs px-2 py-1 bg-emerald-50 text-emerald-600 rounded">开</button><button data-cmd="disable_<%= k %>" class="text-xs px-2 py-1 bg-rose-50 text-rose-600 rounded">关</button></div>
+          </div>
+          <% }); %>
+          <div class="border-t border-slate-100 mt-3 pt-3 grid grid-cols-1 gap-1.5">
+            <button data-cmd="recover_network" class="btn-primary text-xs">恢复 DRC/271BAY 网络</button>
+            <button data-cmd="diagnose_network" class="btn-ghost text-xs">读取网络诊断</button>
+            <button data-cmd="repair_webview" class="btn-warn text-xs">修复 271BAY WebView</button>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="font-semibold text-slate-800 mb-3">应用操作</h3>
+          <input type="text" id="pkgName" placeholder="com.tencent.mm" class="input mb-2 text-sm">
+          <div class="grid grid-cols-2 gap-1.5">
+            <button data-pkg="kill_app" class="btn-ghost text-xs">杀进程</button>
+            <button data-pkg="freeze_app" data-freeze="1" class="btn-warn text-xs">冻结</button>
+            <button data-pkg="freeze_app" data-freeze="0" class="btn-success text-xs">解冻</button>
+            <button data-pkg="silent_uninstall" data-confirm="确定卸载？" class="btn-danger text-xs">卸载</button>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="font-semibold text-slate-800 mb-3">最近命令</h3>
+          <div class="space-y-2 max-h-48 overflow-y-auto">
+            <% if (cmd_history && cmd_history.length) { %>
+              <% cmd_history.forEach(cmd => { %>
+              <div class="p-2 bg-slate-50 rounded text-xs">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full <%= cmd.success ? 'bg-emerald-500' : 'bg-rose-500' %>"></span>
+                  <span class="text-slate-400"><%= cmd.time_str %></span>
+                </div>
+                <div class="text-slate-600 mt-0.5 truncate"><%= cmd.result || '(无结果)' %></div>
+              </div>
+              <% }); %>
+            <% } else { %>
+              <div class="text-center py-4 text-slate-400 text-sm">暂无命令</div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 自定义弹窗 -->
+  <div id="customPopupModal" class="admin-modal-wrap fixed inset-0 hidden items-center justify-center z-50 p-4">
+    <div class="absolute inset-0 bg-black/40" data-popup="close"></div>
+    <div class="relative bg-white rounded-xl shadow-xl p-5 w-96 max-w-[92vw] admin-modal-panel">
+      <h3 class="font-semibold text-slate-800 mb-3">自定义弹窗</h3>
+      <input id="customPopupTitle" class="input mb-2" placeholder="标题">
+      <textarea id="customPopupContent" class="input mb-3" rows="3" placeholder="内容"></textarea>
+      <div class="flex justify-end gap-2">
+        <button data-popup="close" class="btn-ghost text-xs">取消</button>
+        <button data-popup="send" class="btn-primary text-xs">下发</button>
+      </div>
+    </div>
+  </div>
+
+  <%- include('../../partials/toast') %>
+  <script>
+    const deviceId = "<%= device_id %>";
+
+    // ── 事件委托（兼容严格 CSP / 内联 onclick 被拦截的环境） ──
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-cmd],[data-pkg],[data-remove],[data-popup]') : null;
+      if (!t) return;
+      var c = t.getAttribute('data-confirm');
+      if (c && !confirm(c)) return;
+
+      if (t.hasAttribute('data-cmd')) return sendCmd(t.getAttribute('data-cmd'));
+      if (t.hasAttribute('data-pkg')) {
+        var pkg = document.getElementById('pkgName');
+        if (!pkg || !pkg.value.trim()) { showToast('请先填写包名', 'error'); return; }
+        var extra = {};
+        if (t.hasAttribute('data-freeze')) extra.freeze = t.getAttribute('data-freeze') === '1';
+        return sendPkg(t.getAttribute('data-pkg'), extra);
+      }
+      if (t.hasAttribute('data-remove')) return removeDevice();
+      var act = t.getAttribute('data-popup');
+      if (act === 'open') return openCustomPopup();
+      if (act === 'send') return sendCustomPopup();
+      if (act === 'close') return closeCustomPopup();
+    });
+    async function sendCmd(type, params) {
+      const r = await postJson('/api/mdm/commands/send', {type, target: deviceId, params: params||{}});
+      if (!r.success) return showToast('下发失败: ' + (r.error||''), 'error');
+      showToast('命令已下发，等待设备回执', 'success');
+      const cmdId = r.cmd_id;
+      for (let i = 0; i < 8; i++) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        const rr = await fetch('/api/mdm/commands/result/' + encodeURIComponent(cmdId));
+        const body = await rr.json().catch(() => ({}));
+        if (body.success && body.data) {
+          const detail = String(body.data.result || '').replace(/\s+/g, ' ').slice(0, 180);
+          showToast((body.data.success ? '执行成功: ' : '执行失败: ') + detail, body.data.success ? 'success' : 'error');
+          if (type === 'diagnose_network') alert(String(body.data.result || '无诊断结果'));
+          setTimeout(()=>location.reload(), 1200);
+          return;
+        }
+      }
+      showToast('设备暂未回执，命令已保存在待执行队列', 'warning');
+    }
+    function sendPkg(type, extra) {
+      const pkg = document.getElementById('pkgName').value.trim();
+      if (!pkg) return showToast('请输入包名', 'error');
+      sendCmd(type, Object.assign({package: pkg}, extra||{}));
+    }
+    function openCustomPopup() {
+      const m = document.getElementById('customPopupModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      m.style.display = 'flex';
+    }
+    function closeCustomPopup() {
+      const m = document.getElementById('customPopupModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      m.style.display = '';
+    }
+    async function sendCustomPopup() {
+      const title = document.getElementById('customPopupTitle').value.trim() || '系统通知';
+      const content = document.getElementById('customPopupContent').value.trim() || '管理员给你发送了一条通知。';
+      await sendCmd('show_custom_popup', {title, content});
+      closeCustomPopup();
+    }
+    async function removeDevice() {
+      if (!confirm('确定删除该设备？将同时删除其命令日志、事件日志与截图。')) return;
+      const r = await postJson('/api/mdm/device/' + encodeURIComponent(deviceId) + '/delete', {device_ids: [deviceId]});
+      showToast(r.success ? '已删除' : '删除失败: ' + (r.error || ''), r.success ? 'success' : 'error');
+      if (r.success) setTimeout(()=>location.href='/admin/mdm/', 500);
+    }
+    const img = document.getElementById('screenshotImg');
+    if (img) setInterval(() => img.src = img.src.replace(/t=\d+/, 't='+Date.now()), 10000);
+    setTimeout(() => location.reload(), 15000);
+  </script>
+  <style>
+    .quick-btn { padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; transition: all 0.15s; }
+  </style>
+</body>
+</html>

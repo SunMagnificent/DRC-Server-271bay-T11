@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><%- include('../partials/head', { admin: true, title: '操作日志 · DRC Manager' }) %></head>
+<body>
+  <%- include('../partials/sidebar', { current: 'logs', username }) %>
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 class="text-lg font-semibold text-slate-800">操作日志</h1>
+      <div class="flex gap-2">
+        <select onchange="location.href='/admin/logs?action='+this.value" class="input" style="width:180px">
+          <option value="">全部动作</option>
+          <% actionTypes.forEach(a => { %>
+          <option value="<%= a %>" <%= filterAction===a?'selected':'' %>><%= a %></option>
+          <% }); %>
+        </select>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="card overflow-hidden">
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+          <h2 class="text-base font-semibold text-slate-800">操作记录</h2>
+          <span class="badge badge-slate">共 <%= total %> 条 · 显示最近 <%= logs.length %> 条</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-slate-100 text-slate-500 text-xs uppercase tracking-wider">
+                <th class="px-5 py-3 text-left font-medium">时间</th>
+                <th class="px-5 py-3 text-left font-medium">用户</th>
+                <th class="px-5 py-3 text-left font-medium">动作</th>
+                <th class="px-5 py-3 text-left font-medium">详情</th>
+                <th class="px-5 py-3 text-left font-medium">IP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% logs.forEach(log => { %>
+              <tr class="border-b border-slate-50 hover:bg-slate-50/50">
+                <td class="px-5 py-3 text-slate-500 whitespace-nowrap"><%= new Date(log.created_at).toLocaleString('zh-CN') %></td>
+                <td class="px-5 py-3 text-slate-700"><%= log.username || '匿名' %></td>
+                <td class="px-5 py-3"><span class="badge badge-indigo"><%= log.action %></span></td>
+                <td class="px-5 py-3 text-slate-600"><%= log.details || '-' %></td>
+                <td class="px-5 py-3 text-slate-400 font-mono text-xs"><%= log.ip_address || '-' %></td>
+              </tr>
+              <% }); %>
+              <% if (logs.length === 0) { %>
+              <tr><td colspan="5" class="text-center py-16 text-slate-400">暂无日志</td></tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
